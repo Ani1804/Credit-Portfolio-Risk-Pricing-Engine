@@ -71,8 +71,9 @@ def run(cfg: Config) -> dict[str, Any]:
     names = list(X_tr.columns)
     assert_no_leakage(names)
     cats = [c for c in names if isinstance(X_tr[c].dtype, pd.CategoricalDtype)]
-    dtrain = lgb.Dataset(X_tr, y_tr, categorical_feature=cats, free_raw_data=False)
-    dvalid = lgb.Dataset(X_va, y_va, reference=dtrain, categorical_feature=cats, free_raw_data=False)
+    ds_params = {"feature_pre_filter": False}  # min_child_samples changes between Optuna trials
+    dtrain = lgb.Dataset(X_tr, y_tr, categorical_feature=cats, free_raw_data=False, params=ds_params)
+    dvalid = lgb.Dataset(X_va, y_va, reference=dtrain, categorical_feature=cats, free_raw_data=False, params=ds_params)
     res = tune(cfg, dtrain, dvalid, names)
     params = {**base_params(cfg, names), **res["params"], "bagging_freq": 1}
     model = _fit(params, dtrain, dvalid, cfg)

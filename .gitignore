@@ -14,16 +14,7 @@ web/test-results/
 web/playwright-report/
 .env
 .DS_Store
-# local tooling and kit files
-CLAUDE.md
-.claude/
-.agents/
-skills-lock.json
-credit-risk-claude-code-kit.zip
-credit-risk-claude-code-kit/
-PLAN.md
 synthetic/
-archive/
 docs/diagrams/build/
 next-env.d.ts
 *.tsbuildinfo

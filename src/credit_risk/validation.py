@@ -48,6 +48,10 @@ def sensitivity(cfg: Config, factor: float) -> dict[str, float]:
     return {"factor": factor, "el": el, "capital": cap}
 
 
+SKIP_TOPICS = ("UI:", "design skill", "shadcn", "diagram", "Dev-only", "Local planning", "Push to origin", "kaggle", "Python 3.11", "Synthetic mode",
+               "_mock", "Final run uses", "Web data from")
+
+
 def decisions_table() -> list[str]:
     """Rows of DECISIONS.md rendered as bullets (assumptions and limitations)."""
     from credit_risk.config import ROOT
@@ -56,6 +60,8 @@ def decisions_table() -> list[str]:
     for line in (ROOT / "DECISIONS.md").read_text().splitlines():
         if line.startswith("| 20"):
             c = [x.strip() for x in line.strip("|").split("|")]
+            if any(k in c[1] for k in SKIP_TOPICS):
+                continue
             out.append(f"- {c[1]}. *Reason:* {c[2]}")
     return out
 
