@@ -1,0 +1,31 @@
+{
+  "scale_to_full_book": 6.666666666666667,
+  "total_exposure": 9529635009.796522,
+  "total_ecl": 234827148.15058878,
+  "sicr_loans": 0,
+  "by_stage": [
+    {
+      "stage": 1,
+      "loans": 131717,
+      "exposure": 1371949397.7237136,
+      "ecl": 32134238.555551372,
+      "coverage": 0.023422320538109703
+    },
+    {
+      "stage": 2,
+      "loans": 5170,
+      "exposure": 57441097.535764635,
+      "ecl": 3041292.175570418,
+      "coverage": 0.05294627550730231
+    },
+    {
+      "stage": 3,
+      "loans": 4,
+      "exposure": 54756.21,
+      "ecl": 48541.49146652887,
+      "coverage": 0.8865020326740815
+    }
+  ],
+  "coverage_monotone": true,
+  "n_scored": 136891
+}

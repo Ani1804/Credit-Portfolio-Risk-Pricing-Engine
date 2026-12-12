@@ -17,7 +17,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 8 — Pricing (dev sample): break-even policy lifts realised RAROC -13.2% to -10.2% (+3.0pp, +22% rel.); 71% loans under break-even; all realised RAROC negative under 4.5% funding + 2% opex on 2015 vintage
 - [x] Phase 9 — Survival (dev sample): Cox test C-index 0.660; m36 gap vs KM within 3pp for A-C, 4-9pp for D-F (2015 vintage deterioration; recheck on full data)
 - [x] Phase 10 — Capital (dev sample): K = 9.61% of EAD, RWA 547M on 2015 test book; PD=0.02,LGD=0.9 -> K 0.0928
-- [ ] Phase 11 — IFRS 9 ECL
+- [x] Phase 11 — IFRS 9 (dev sample, scaled): coverage S1 2.34% < S2 5.29% < S3 88.7%; total ECL 235M on 9.5B; 0 SICR-only loans (origination-only PD)
 - [ ] Phase 12 — Stress test & Monte Carlo
 - [ ] Phase 13 — Validation report
 - [ ] Phase 14 — Web export
