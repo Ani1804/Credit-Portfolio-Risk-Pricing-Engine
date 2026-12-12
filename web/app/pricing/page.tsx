@@ -21,11 +21,11 @@ const cols: ColumnDef<Row, unknown>[] = [
 function Dumbbell({ rows }: { rows: Row[] }) {
   const all = rows.flatMap((r) => [r.lc_apr, r.break_even]);
   const lo = Math.floor(Math.min(...all) * 100 - 1), hi = Math.ceil(Math.max(...all) * 100 + 1);
-  const W = 640, rowH = 34, padL = 52, padR = 24, padT = 8, padB = 36, H = padT + rows.length * rowH + padB;
+  const W = 760, rowH = 38, padL = 40, padR = 72, padT = 8, padB = 36, H = padT + rows.length * rowH + padB;
   const x = (v: number) => padL + ((v * 100 - lo) / (hi - lo)) * (W - padL - padR);
   const ticks = Array.from({ length: Math.floor((hi - lo) / 2) + 1 }, (_, i) => lo + i * 2);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Lending Club APR against break-even APR by grade">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full max-w-[760px]" role="img" aria-label="Lending Club APR against break-even APR by grade">
       {ticks.map((t) => (
         <g key={t}>
           <line x1={x(t / 100)} x2={x(t / 100)} y1={padT} y2={H - padB} stroke="var(--grid)" />

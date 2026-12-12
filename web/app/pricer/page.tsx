@@ -72,8 +72,8 @@ function Reasons({ s }: { s: Scored }) {
   return (
     <ul className="space-y-2" aria-label="Top reasons raising risk">
       {s.reasons.map((r) => (
-        <li key={r.feature} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_3.2rem] items-center gap-2 text-sm">
-          <span className="truncate">{featureLabel(r.feature)}</span>
+        <li key={r.feature} className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_3rem] items-center gap-2 text-sm">
+          <span>{featureLabel(r.feature)}</span>
           <span className="h-1.5 bg-muted"><span className="block h-1.5 bg-loss" style={{ width: `${(100 * r.contribution) / max}%` }} /></span>
           <span className="text-right text-[13px] tabular-nums text-muted-foreground">+{r.contribution.toFixed(2)}</span>
         </li>
@@ -94,7 +94,7 @@ export default function PricerPage() {
   const parsed = useMemo(() => (schema ? schema.safeParse(deb) : null), [schema, deb]);
   const errors = useMemo(() => {
     const out: Record<string, string> = {};
-    if (parsed && !parsed.success) for (const i of parsed.error.issues) out[String(i.path[0])] = i.message;
+    if (parsed && !parsed.success) for (const i of parsed.error.issues) if (!out[String(i.path[0])]) out[String(i.path[0])] = i.message; // first problem per field
     return out;
   }, [parsed]);
   const result: Scored | null = useMemo(() => {
@@ -124,7 +124,7 @@ export default function PricerPage() {
       </div>
       <div className="grid gap-4 lg:grid-cols-5">
         <section className="min-w-0 lg:col-span-3">
-          <h2 className="mb-4 text-sm font-semibold">Applicant</h2>
+          <h2 className="mb-4 text-sm font-semibold">Inputs</h2>
           <div className="space-y-7">
             {groups.map((g) => (
               <fieldset key={g} className="min-w-0">
@@ -141,7 +141,7 @@ export default function PricerPage() {
                     <div key={f.name} className="min-w-0">
                       <Label htmlFor={f.name}>{f.label}</Label>
                       <Select value={values[f.name] ?? f.default} onValueChange={(v) => set(f.name, v)}>
-                        <SelectTrigger id={f.name} className="mt-1"><SelectValue /></SelectTrigger>
+                        <SelectTrigger id={f.name} className="mt-1 w-full"><SelectValue /></SelectTrigger>
                         <SelectContent>{f.options.map((o) => <SelectItem key={o} value={o}>{o.replace(/_/g, " ")}</SelectItem>)}</SelectContent>
                       </Select>
                       <div className="min-h-4" />
@@ -161,7 +161,7 @@ export default function PricerPage() {
                 <div>
                   <Label htmlFor="grade">Lending Club grade</Label>
                   <Select value={values.grade} onValueChange={(v) => set("grade", v)}>
-                    <SelectTrigger id="grade" className="mt-1"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="grade" className="mt-1 w-full"><SelectValue /></SelectTrigger>
                     <SelectContent>{spec.form.grades.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
                   </Select>
                   <div className="mt-0.5 text-[13px] text-faint">Used by the LGD model only</div>
@@ -172,7 +172,7 @@ export default function PricerPage() {
         </section>
 
         <div className="lg:col-span-2">
-          <section className="lg:sticky lg:top-8" aria-live="polite">
+          <section id="result" className="scroll-mt-4 lg:sticky lg:top-8" aria-live="polite">
             <h2 className="mb-4 text-sm font-semibold">Result</h2>
             <div>
               {!result ? (
@@ -209,6 +209,12 @@ export default function PricerPage() {
           </section>
         </div>
       </div>
+      {result && (
+        <a href="#result" className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-border bg-background px-4 py-3 text-[13px] lg:hidden" aria-label="Jump to the result">
+          <Status tone={result.approve ? "gain" : "loss"} className="text-sm font-semibold">{result.approve ? "Approve" : "Decline"}</Status>
+          <span className="tabular-nums text-muted-foreground">PD {pct(result.pd, 1)} · break-even {pct(result.breakEvenApr, 2)}</span>
+        </a>
+      )}
       <Method>
         <p>The browser downloads the trained LightGBM trees and evaluates them directly. Features are rebuilt exactly as in training: capped, float32-rounded, with income ratios and the unemployment rate at the latest month.</p>
         <p>The raw score passes through the calibration fitted on 2014 loans to give PD. Two LGD trees give the probability of any recovery and the loss given recovery. Expected loss multiplies PD, LGD and the scheduled balance at the typical default month of the grade.</p>

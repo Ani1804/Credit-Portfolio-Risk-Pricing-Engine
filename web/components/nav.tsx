@@ -59,6 +59,18 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+const REPO = "https://github.com/Ani1804/Credit-Portfolio-Risk-Pricing-Engine";
+
+function Credit() {
+  return (
+    <p className="text-[13px] leading-relaxed text-muted-foreground">
+      built by Anirudh Sriram
+      <br />
+      <a href={REPO} target="_blank" rel="noopener noreferrer" className="link text-foreground">source on github &#8599;</a>
+    </p>
+  );
+}
+
 function Brand() {
   return (
     <div className="pb-8">
@@ -73,7 +85,8 @@ export function Sidebar() {
     <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-border px-6 py-8 md:flex">
       <Brand />
       <NavList />
-      <div className="mt-auto"><ThemeToggle /></div>
+      <div className="mt-6"><ThemeToggle /></div>
+      <div className="mt-auto"><Credit /></div>
     </aside>
   );
 }
@@ -91,7 +104,8 @@ export function MobileBar() {
           <div className="flex h-full flex-col">
             <Brand />
             <NavList onNavigate={() => setOpen(false)} />
-            <div className="mt-auto"><ThemeToggle /></div>
+            <div className="mt-6"><ThemeToggle /></div>
+            <div className="mt-auto"><Credit /></div>
           </div>
         </SheetContent>
       </Sheet>

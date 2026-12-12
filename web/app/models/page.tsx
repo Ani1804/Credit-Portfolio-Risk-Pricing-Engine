@@ -12,7 +12,10 @@ import { dec, featureLabel, int, pct } from "@/lib/format";
 import type { Models } from "@/lib/schemas";
 import { useData } from "@/lib/use-data";
 
-const lab = (t: string, y?: boolean) => ({ value: t, ...(y ? { angle: -90, position: "insideLeft" as const, offset: 6 } : { position: "insideBottom" as const, offset: -10 }), fill: "var(--muted-foreground)", fontSize: 12 });
+const lab = (t: string, y?: boolean) =>
+  y
+    ? { value: t, angle: -90, position: "insideLeft" as const, offset: 6, style: { textAnchor: "middle" as const }, fill: "var(--muted-foreground)", fontSize: 12 }
+    : { value: t, position: "insideBottom" as const, offset: -10, fill: "var(--muted-foreground)", fontSize: 12 };
 const cfg = { margin: { top: 8, right: 12, bottom: 16, left: 0 } };
 
 function PdTab({ m }: { m: Models }) {
@@ -42,27 +45,27 @@ function PdTab({ m }: { m: Models }) {
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title={`The boosted model separates good from bad loans better than the scorecard (AUC ${dec(t("gbm").auc)} vs ${dec(t("scorecard").auc)})`} description="ROC curve, 2015 test loans">
           <Legend items={[{ label: "LightGBM", color: C.accent }, { label: "WoE scorecard", color: C.second }, { label: "No skill", color: C.neutral, dashed: true }]} />
-          <div className="h-64" role="img" aria-label="ROC curves"><ResponsiveContainer width="100%" height="100%"><LineChart data={roc} {...cfg}><CartesianGrid /><XAxis dataKey="fpr" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("False positive rate (%)")} /><YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={lab("True positive rate (%)", true)} />
+          <div className="h-64" role="img" aria-label="ROC curves"><ResponsiveContainer width="100%" height="100%"><LineChart data={roc} {...cfg}><CartesianGrid /><XAxis dataKey="fpr" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("False positive rate (%)")} /><YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}%`} label={lab("True positive rate (%)", true)} />
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} title={(l) => `FPR ${Number(l).toFixed(1)}%`} />} />
             <Line dataKey="gbm" name="LightGBM" stroke={C.accent} strokeWidth={2} dot={false} isAnimationActive={false} /><Line dataKey="scorecard" name="Scorecard" stroke={C.second} strokeWidth={2} dot={false} isAnimationActive={false} />
             <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 100, y: 100 }]} stroke={C.neutral} strokeDasharray="4 3" /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title={`KS statistic of ${dec(t("gbm").ks)}: the widest gap between bad and good loans`} description="True minus false positive rate along the ROC curve">
           <Legend items={[{ label: "LightGBM", color: C.accent }, { label: "WoE scorecard", color: C.second }]} />
-          <div className="h-64" role="img" aria-label="KS gap curves"><ResponsiveContainer width="100%" height="100%"><LineChart data={roc} {...cfg}><CartesianGrid /><XAxis dataKey="fpr" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("False positive rate (%)")} /><YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}`} label={lab("TPR minus FPR (pp)", true)} />
+          <div className="h-64" role="img" aria-label="KS gap curves"><ResponsiveContainer width="100%" height="100%"><LineChart data={roc} {...cfg}><CartesianGrid /><XAxis dataKey="fpr" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("False positive rate (%)")} /><YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}`} label={lab("TPR minus FPR (pp)", true)} />
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)} pp`} title={(l) => `FPR ${Number(l).toFixed(1)}%`} />} />
             <Line dataKey="ksg" name="LightGBM" stroke={C.accent} strokeWidth={2} dot={false} isAnimationActive={false} /><Line dataKey="kss" name="Scorecard" stroke={C.second} strokeWidth={2} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title="Calibrated PD tracks observed default rates across deciles" description="Observed vs mean predicted default rate, 10 equal-count bins, 2015 test loans">
           <Legend items={[{ label: "LightGBM", color: C.accent }, { label: "WoE scorecard", color: C.second }, { label: "Perfect", color: C.neutral, dashed: true }]} />
-          <div className="h-64" role="img" aria-label="Calibration plot"><ResponsiveContainer width="100%" height="100%"><LineChart data={cal} {...cfg}><CartesianGrid /><XAxis dataKey="expected" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Mean predicted PD (%)")} /><YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Observed default rate (%)", true)} />
+          <div className="h-64" role="img" aria-label="Calibration plot"><ResponsiveContainer width="100%" height="100%"><LineChart data={cal} {...cfg}><CartesianGrid /><XAxis dataKey="expected" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Mean predicted PD (%)")} /><YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Observed default rate (%)", true)} />
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} title={(l) => `Predicted ${Number(l).toFixed(1)}%`} />} />
             <Line dataKey="gbm" name="LightGBM" stroke={C.accent} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} /><Line dataKey="scorecard" name="Scorecard" stroke={C.second} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
             <ReferenceLine segment={[{ x: cal[0].expected, y: cal[0].expected }, { x: cal[cal.length - 1].expected, y: cal[cal.length - 1].expected }]} stroke={C.neutral} strokeDasharray="4 3" /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title={`${featureLabel(m.pd.shap[0].feature)} is the strongest driver of default risk`} description="Mean absolute SHAP value, top 15 features (log-odds)">
-          <div className="h-64" role="img" aria-label="SHAP feature importance"><ResponsiveContainer width="100%" height="100%"><BarChart data={shap} layout="vertical" margin={{ top: 4, right: 12, bottom: 16, left: 4 }}><CartesianGrid horizontal={false} /><XAxis type="number" {...axisProps} label={lab("Mean |SHAP| (log-odds)")} /><YAxis type="category" dataKey="name" {...axisProps} width={150} interval={0} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-            <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toFixed(3)} />} /><Bar dataKey="v" name="Mean |SHAP|" fill={C.accent} radius={[0, 3, 3, 0]} /></BarChart></ResponsiveContainer></div>
+          <div className="h-[28rem]" role="img" aria-label="SHAP feature importance"><ResponsiveContainer width="100%" height="100%"><BarChart data={shap} layout="vertical" margin={{ top: 4, right: 12, bottom: 16, left: 4 }}><CartesianGrid horizontal={false} /><XAxis type="number" {...axisProps} label={lab("Mean |SHAP| (log-odds)")} /><YAxis type="category" dataKey="name" {...axisProps} width={170} interval={0} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+            <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toFixed(3)} />} /><Bar isAnimationActive={false} dataKey="v" name="Mean |SHAP|" fill={C.accent} radius={[0, 3, 3, 0]} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
       </div>
       <DataTable data={rows} columns={cols} caption="Scorecard against LightGBM on the test set" />
@@ -89,11 +92,11 @@ function LgdTab({ m }: { m: Models }) {
       </KpiRow>
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="Most defaults lose nearly the whole balance" description="Observed loss given default, defaulted loans in the development sample">
-          <div className="h-64" role="img" aria-label="LGD distribution"><ResponsiveContainer width="100%" height="100%"><BarChart data={hist} {...cfg}><CartesianGrid vertical={false} /><XAxis dataKey="x" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("Loss given default (% of EAD)")} /><YAxis {...axisProps} width={44} label={lab("Loans (count)", true)} /><Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toLocaleString()} title={(x) => `LGD about ${Number(x).toFixed(0)}%`} />} /><Bar dataKey="c" name="Loans" fill={C.accent} /></BarChart></ResponsiveContainer></div>
+          <div className="h-64" role="img" aria-label="LGD distribution"><ResponsiveContainer width="100%" height="100%"><BarChart data={hist} {...cfg}><CartesianGrid vertical={false} /><XAxis dataKey="x" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("Loss given default (% of EAD)")} /><YAxis {...axisProps} width={52} label={lab("Loans (count)", true)} /><Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toLocaleString()} title={(x) => `LGD about ${Number(x).toFixed(0)}%`} />} /><Bar isAnimationActive={false} dataKey="c" name="Loans" fill={C.accent} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title="Predicted LGD against observed by decile" description="Mean LGD, 10 equal-count bins of predicted LGD, 2015 test defaults">
           <Legend items={[{ label: "Model", color: C.accent }, { label: "Perfect", color: C.neutral, dashed: true }]} />
-          <div className="h-64" role="img" aria-label="LGD calibration"><ResponsiveContainer width="100%" height="100%"><LineChart data={dec_} {...cfg}><CartesianGrid /><XAxis dataKey="pred" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Mean predicted LGD (%)")} /><YAxis {...axisProps} domain={[Math.floor(lo - 1), Math.ceil(hi + 1)]} width={44} tickFormatter={(v: number) => `${v}%`} label={lab("Mean observed LGD (%)", true)} />
+          <div className="h-64" role="img" aria-label="LGD calibration"><ResponsiveContainer width="100%" height="100%"><LineChart data={dec_} {...cfg}><CartesianGrid /><XAxis dataKey="pred" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => `${v.toFixed(0)}%`} label={lab("Mean predicted LGD (%)")} /><YAxis {...axisProps} domain={[Math.floor(lo - 1), Math.ceil(hi + 1)]} width={52} tickFormatter={(v: number) => `${v}%`} label={lab("Mean observed LGD (%)", true)} />
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} title={(x) => `Predicted ${Number(x).toFixed(1)}%`} />} /><Line dataKey="obs" name="Observed" stroke={C.accent} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
             <ReferenceLine segment={[{ x: lo, y: lo }, { x: hi, y: hi }]} stroke={C.neutral} strokeDasharray="4 3" /></LineChart></ResponsiveContainer></div>
         </ChartCard>
@@ -119,7 +122,7 @@ function SurvivalTab({ m }: { m: Models }) {
       <div className="max-w-xs"><Select value={g} onValueChange={setG}><SelectTrigger aria-label="Grade"><SelectValue /></SelectTrigger><SelectContent>{grades.map((x) => <SelectItem key={x} value={x}>Grade {x}</SelectItem>)}</SelectContent></Select></div>
       <ChartCard title={`Grade ${g}: Cox-predicted default timing ${Math.abs(gap) < 3 ? "stays within 3 pp of" : "diverges from"} the Kaplan-Meier curve at month 36`} description="Cumulative default probability by month since origination, 2015 test loans">
         <Legend items={[{ label: "Kaplan-Meier (observed)", color: C.second }, { label: "Cox predicted", color: C.accent, dashed: true }]} />
-        <div className="h-72" role="img" aria-label="Predicted and observed cumulative default"><ResponsiveContainer width="100%" height="100%"><LineChart data={data} {...cfg}><CartesianGrid /><XAxis dataKey="t" type="number" domain={[1, 36]} {...axisProps} label={lab("Months since origination")} /><YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={lab("Cumulative default (%)", true)} />
+        <div className="h-72" role="img" aria-label="Predicted and observed cumulative default"><ResponsiveContainer width="100%" height="100%"><LineChart data={data} {...cfg}><CartesianGrid /><XAxis dataKey="t" type="number" domain={[1, 36]} {...axisProps} label={lab("Months since origination")} /><YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}%`} label={lab("Cumulative default (%)", true)} />
           <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} title={(x) => `Month ${x}`} />} /><Line dataKey="km" name="Kaplan-Meier" stroke={C.second} strokeWidth={2} dot={false} isAnimationActive={false} /><Line dataKey="pred" name="Cox predicted" stroke={C.accent} strokeWidth={2} strokeDasharray="5 3" dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div>
       </ChartCard>
     </div>
@@ -141,7 +144,7 @@ function StabilityTab({ m }: { m: Models }) {
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="Predicted default rate follows the vintage pattern, with the largest misses in the latest years" description="Observed vs predicted default rate by issue year">
           <Legend items={[{ label: "Observed", color: C.second }, { label: "Predicted", color: C.accent, dashed: true }]} />
-          <div className="h-64" role="img" aria-label="Backtest by vintage"><ResponsiveContainer width="100%" height="100%"><LineChart data={bt} {...cfg}><CartesianGrid /><XAxis dataKey="year" type="number" domain={["dataMin", "dataMax"]} {...axisProps} allowDecimals={false} label={lab("Issue year")} /><YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={lab("Default rate (%)", true)} />
+          <div className="h-64" role="img" aria-label="Backtest by vintage"><ResponsiveContainer width="100%" height="100%"><LineChart data={bt} {...cfg}><CartesianGrid /><XAxis dataKey="year" type="number" domain={["dataMin", "dataMax"]} {...axisProps} allowDecimals={false} label={lab("Issue year")} /><YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}%`} label={lab("Default rate (%)", true)} />
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} />} /><Line dataKey="observed" name="Observed" stroke={C.second} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} /><Line dataKey="predicted" name="Predicted" stroke={C.accent} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 3 }} isAnimationActive={false} /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title="Population stability, 2007-13 training vs 2015 test" description="PSI below 0.1 is stable, 0.1 to 0.25 needs monitoring, above 0.25 needs action">

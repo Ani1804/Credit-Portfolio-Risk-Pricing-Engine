@@ -19,8 +19,8 @@ function Panel({ data, k, label, fmt, sel, opt, title }: { data: Pt[]; k: keyof 
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={rows} margin={{ top: 8, right: 12, bottom: 16, left: 0 }}>
             <CartesianGrid vertical={false} />
-            <XAxis dataKey="x" type="number" domain={[10, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={{ value: "Approval rate (% of applicants, safest first)", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
-            <YAxis {...axisProps} width={52} tickFormatter={(v: number) => fmt(v)} label={{ value: label, angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
+            <XAxis dataKey="x" type="number" domain={[10, 100]} ticks={[10, 25, 50, 75, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={{ value: "Approval rate (%, safest first)", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
+            <YAxis {...axisProps} width={68} tickFormatter={(v: number) => fmt(v)} label={{ value: label, angle: -90, position: "insideLeft", style: { textAnchor: "middle" }, offset: -4, fill: "var(--muted-foreground)", fontSize: 12 }} />
             <Tooltip content={<ChartTooltip format={(v) => fmt(v)} title={(l) => `Approve ${Number(l).toFixed(0)}%`} />} />
             <Line type="monotone" dataKey="y" name={label} stroke={C.accent} strokeWidth={2} dot={false} isAnimationActive={false} />
             <ReferenceLine x={sel.approval_rate * 100} stroke={C.second} strokeDasharray="4 3" />
@@ -69,7 +69,7 @@ export default function FrontierPage() {
                 <button type="button" onClick={() => setRate(d.optimal_approval_rate * 100)} className="mt-2 text-[13px] font-medium text-brand underline">Jump to the profit-maximising cutoff</button>
               </div>
               <div className="grid gap-4 lg:grid-cols-3">
-                <Panel data={pts} k="expected_profit" label="Expected annual profit (USD)" fmt={(v) => usd(v, 1)} sel={sel} opt={opt} title={`Expected profit peaks at ${pct(d.optimal_approval_rate, 0)} approval`} />
+                <Panel data={pts} k="expected_profit" label="Annual profit (USD)" fmt={(v) => usd(v, 1)} sel={sel} opt={opt} title={`Expected profit peaks at ${pct(d.optimal_approval_rate, 0)} approval`} />
                 <Panel data={pts} k="raroc" label="Portfolio RAROC" fmt={(v) => pct(v, 1)} sel={sel} opt={opt} title="Risk-adjusted return rises as riskier loans are admitted" />
                 <Panel data={pts} k="default_rate" label="Default rate" fmt={(v) => pct(v, 0)} sel={sel} opt={opt} title={`Default rate climbs from ${pct(pts[0].default_rate, 0)} to ${pct(all.default_rate, 0)} at full approval`} />
               </div>

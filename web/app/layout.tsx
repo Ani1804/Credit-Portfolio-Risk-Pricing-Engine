@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Sidebar />
           <div className="md:pl-60">
             <MobileBar />
-            <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 pt-8 sm:px-8 md:pt-12">{children}</main>
+            <main className="mx-auto w-full max-w-[1120px] px-4 pb-28 pt-8 sm:px-8 md:pt-12">{children}</main>
           </div>
         </TooltipProvider>
       </body>

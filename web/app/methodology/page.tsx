@@ -30,6 +30,7 @@ export default function MethodologyPage() {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
+                img: () => null,
                 h2: ({ children }) => <h2 id={slug(String(children))}>{children}</h2>,
                 table: ({ children }) => <div className="overflow-x-auto"><table>{children}</table></div>,
               }}

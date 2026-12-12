@@ -50,7 +50,7 @@ export function KpiRow({ children }: { children: React.ReactNode }) {
 export function Kpi({ label, value, context, tone }: { label: string; value: string; context?: string; tone?: "gain" | "loss" }) {
   return (
     <div className="border-t border-foreground pt-3">
-      <div className="truncate text-[13px] text-muted-foreground">{label}</div>
+      <div className="text-[13px] leading-snug text-muted-foreground">{label}</div>
       <div className={cn("mt-2 text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums", tone === "gain" && "text-gain", tone === "loss" && "text-loss")}>{value}</div>
       {context && <div className="mt-2 text-[13px] leading-snug text-muted-foreground">{context}</div>}
     </div>

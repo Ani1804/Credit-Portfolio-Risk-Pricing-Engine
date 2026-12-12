@@ -44,9 +44,9 @@ export default function Overview() {
             </p>
             <KpiRow>
               <Kpi label="Test AUC" value={dec(k.auc)} context={`Gini ${dec(k.gini)}, KS ${dec(k.ks)}`} />
-              <Kpi label="Expected vs realised loss" value={pctSigned(k.el_vs_realised)} context={`${usd(k.el)} predicted, ${usd(k.realised_loss)} realised`} />
+              <Kpi label="EL vs realised loss" value={pctSigned(k.el_vs_realised)} context={`${usd(k.el)} predicted, ${usd(k.realised_loss)} realised`} />
               <Kpi label="Pricing uplift" value={pctSigned(k.raroc_uplift, 0)} context={`Realised RAROC ${pct(k.raroc_lc, 1)} to ${pct(k.raroc_ours, 1)}`} tone={k.raroc_uplift >= 0 ? "gain" : "loss"} />
-              <Kpi label="Severe-scenario EL rate" value={pct(k.stressed_el_rate, 1)} context={`Baseline ${pct(k.baseline_el_rate, 1)}`} tone="loss" />
+              <Kpi label="Severe EL rate" value={pct(k.stressed_el_rate, 1)} context={`Baseline ${pct(k.baseline_el_rate, 1)}`} tone="loss" />
               <Kpi label="99.9% credit VaR" value={usd(k.var_999)} context={`Severe ${usd(k.var_999_severe)}`} />
               <Kpi label="LGD error (MAE)" value={dec(k.lgd_mae, 4)} context={`Grade average ${dec(k.lgd_mae_benchmark, 4)}`} />
             </KpiRow>

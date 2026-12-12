@@ -55,9 +55,9 @@ export default function StressPage() {
                       <BarChart data={byGrade} barGap={1} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
-                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "EL rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}%`} label={{ value: "EL rate (%)", angle: -90, position: "insideLeft", style: { textAnchor: "middle" }, fill: "var(--muted-foreground)", fontSize: 12 }} />
                         <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
-                        {Object.keys(NAMES).map((k, i) => <Bar key={k} dataKey={k} name={NAMES[k]} fill={C.stress[i]} radius={[2, 2, 0, 0]} />)}
+                        {Object.keys(NAMES).map((k, i) => <Bar isAnimationActive={false} key={k} dataKey={k} name={NAMES[k]} fill={C.stress[i]} radius={[2, 2, 0, 0]} />)}
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -68,7 +68,7 @@ export default function StressPage() {
                       <AreaChart data={hist} margin={{ top: 8, right: 12, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="x" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => v.toFixed(0)} label={{ value: "Portfolio loss (USD millions)", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
-                        <YAxis {...axisProps} width={44} label={{ value: "Simulations (count per bin)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} width={52} label={{ value: "Simulations", angle: -90, position: "insideLeft", style: { textAnchor: "middle" }, offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
                         <Tooltip content={<ChartTooltip format={(v) => v.toLocaleString()} title={(l) => `Loss about $${Number(l).toFixed(1)}M`} />} />
                         <Area type="stepAfter" dataKey="count" name="Simulations" stroke={C.accent} fill={C.accent} fillOpacity={0.18} strokeWidth={1.5} isAnimationActive={false} />
                         <ReferenceLine x={mc.mean / 1e6} stroke={C.neutral} strokeDasharray="3 3" label={{ value: "Mean", position: "top", fill: "var(--muted-foreground)", fontSize: 12 }} />

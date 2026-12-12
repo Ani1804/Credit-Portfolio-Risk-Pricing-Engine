@@ -57,10 +57,10 @@ export default function PortfolioPage() {
                       <BarChart data={chart} barGap={2} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
-                        <YAxis {...axisProps} tickFormatter={(v: number) => `${v}%`} width={44} label={{ value: "Loss rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} tickFormatter={(v: number) => `${v}%`} width={52} label={{ value: "Loss rate (%)", angle: -90, position: "insideLeft", style: { textAnchor: "middle" }, fill: "var(--muted-foreground)", fontSize: 12 }} />
                         <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
-                        <Bar dataKey="predicted" name="Predicted" fill={C.accent} radius={[3, 3, 0, 0]} />
-                        <Bar dataKey="realised" name="Realised" fill={C.second} radius={[3, 3, 0, 0]} />
+                        <Bar isAnimationActive={false} dataKey="predicted" name="Predicted" fill={C.accent} radius={[3, 3, 0, 0]} />
+                        <Bar isAnimationActive={false} dataKey="realised" name="Realised" fill={C.second} radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

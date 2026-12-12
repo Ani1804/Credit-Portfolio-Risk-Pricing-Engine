@@ -34,9 +34,9 @@ export default function Ifrs9Page() {
                       <BarChart data={chart} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="stage" {...axisProps} />
-                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "Coverage (% of exposure)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} width={52} tickFormatter={(v: number) => `${v}%`} label={{ value: "Coverage (% of exposure)", angle: -90, position: "insideLeft", style: { textAnchor: "middle" }, offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
                         <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} />} />
-                        <Bar dataKey="coverage" name="Coverage" radius={[3, 3, 0, 0]}>
+                        <Bar isAnimationActive={false} dataKey="coverage" name="Coverage" radius={[3, 3, 0, 0]}>
                           {chart.map((_, i) => <Cell key={i} fill={["var(--chart-3)", "var(--chart-1)", "var(--loss)"][i] ?? "var(--chart-1)"} />)}
                         </Bar>
                       </BarChart>
