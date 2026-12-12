@@ -1,62 +1,62 @@
 [
   {
     "feature": "fico_mid",
-    "mean_abs_shap": 0.24204832897273867
+    "mean_abs_shap": 0.27613935001626705
   },
   {
     "feature": "acc_open_past_24mths",
-    "mean_abs_shap": 0.18088670742758944
+    "mean_abs_shap": 0.18539200567171696
   },
   {
     "feature": "annual_inc",
-    "mean_abs_shap": 0.13695736658417013
+    "mean_abs_shap": 0.16700237421913353
   },
   {
-    "feature": "addr_state",
-    "mean_abs_shap": 0.1048292604054953
-  },
-  {
-    "feature": "loan_to_income",
-    "mean_abs_shap": 0.10414099619364611
+    "feature": "unrate_at_issue",
+    "mean_abs_shap": 0.15830701758734905
   },
   {
     "feature": "inq_last_6mths",
-    "mean_abs_shap": 0.10395899968125116
+    "mean_abs_shap": 0.13149850365462543
+  },
+  {
+    "feature": "loan_to_income",
+    "mean_abs_shap": 0.12804441981019643
+  },
+  {
+    "feature": "addr_state",
+    "mean_abs_shap": 0.11062977179071452
   },
   {
     "feature": "purpose",
-    "mean_abs_shap": 0.10105047780836031
-  },
-  {
-    "feature": "revol_util",
-    "mean_abs_shap": 0.08116451451846474
+    "mean_abs_shap": 0.09703787028695318
   },
   {
     "feature": "dti",
-    "mean_abs_shap": 0.0741191934395381
-  },
-  {
-    "feature": "emp_length",
-    "mean_abs_shap": 0.06299288644230708
+    "mean_abs_shap": 0.08611518275481495
   },
   {
     "feature": "mo_sin_rcnt_tl",
-    "mean_abs_shap": 0.06236632636548806
-  },
-  {
-    "feature": "bc_util",
-    "mean_abs_shap": 0.059600799957354254
-  },
-  {
-    "feature": "log_annual_inc",
-    "mean_abs_shap": 0.058423905817860854
+    "mean_abs_shap": 0.08488487912697472
   },
   {
     "feature": "revol_bal_to_inc",
-    "mean_abs_shap": 0.04731813985226498
+    "mean_abs_shap": 0.07593688849674193
   },
   {
-    "feature": "total_rev_hi_lim",
-    "mean_abs_shap": 0.04657235792934394
+    "feature": "revol_util",
+    "mean_abs_shap": 0.07561607919988834
+  },
+  {
+    "feature": "loan_amnt",
+    "mean_abs_shap": 0.06563037338747019
+  },
+  {
+    "feature": "bc_util",
+    "mean_abs_shap": 0.05170307028181104
+  },
+  {
+    "feature": "num_actv_rev_tl",
+    "mean_abs_shap": 0.051069982408840454
   }
 ]

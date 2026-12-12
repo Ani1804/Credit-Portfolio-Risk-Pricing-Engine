@@ -1,17 +1,17 @@
 # Exploratory analysis
 
-Sample: 93,154 resolved 36-month loans, issued 2007-2015, overall default rate 13.9% (dev_mode sample).
+Sample: 621,022 resolved 36-month loans, issued 2007-2015, overall default rate 13.9%.
 
 ## Findings
 
-- Default rate peaks at 26.6% for the 2007 vintage and is lowest at 9.9% (2010).
-- Grade A defaults 5.6% against 39.4% for grade G, a 7.1x spread.
-- The lowest FICO band defaults 31.6% versus 4.9% for the highest.
-- Highest-risk purpose is educational at 27.3%.
-- Vintage default rate and same-year unemployment correlate at -0.77 across 9 vintages (confounded by grade mix and seasoning).
+- Default rate peaks at 26.2% for the 2007 vintage and is lowest at 10.6% (2011).
+- Grade A defaults 5.5% against 38.8% for grade G, a 7.1x spread.
+- The lowest FICO band defaults 30.9% versus 4.7% for the highest.
+- Highest-risk purpose is small_business at 22.8%.
+- Vintage default rate and same-year unemployment correlate at -0.76 across 9 vintages (confounded by grade mix and seasoning).
 - Fields such as mort_acc are 100% missing in 2007 but 0% missing in 2015, so missingness proxies vintage.
-- Strongest linear correlates of default: fico_mid (-0.119), acc_open_past_24mths (+0.102), dti (+0.078).
-- Lending Club charges 7.2% on grade A and 23.3% on grade G.
+- Strongest linear correlates of default: fico_mid (-0.121), acc_open_past_24mths (+0.101), dti (+0.080).
+- Lending Club charges 7.2% on grade A and 23.9% on grade G.
 
 ## Figures
 

@@ -139,7 +139,9 @@ config.yaml        every tunable number
 
 - Models use origination data only, so IFRS 9 staging cannot see deterioration after origination, and Stage 2 comes from delinquency status.
 - Prepayment is treated as censoring in the survival model and is not priced; 60-month loans reuse the 36-month models in the IFRS 9 view.
-- One economic cycle (2007 to 2018) supports the stress sensitivity.
+- One economic cycle (2007 to 2018) supports the stress sensitivity, and on the full data it is small ({st['satellite']['b_used']:.3f} on the logit scale per point of unemployment), so the severe scenario raises losses only modestly.
+- Survival timing under-predicts the riskiest grades (D to G) at month 36; the level is anchored to the calibrated PD, so loss figures are unaffected, but the monthly path for those grades is approximate.
+- The two-stage LGD model does not beat the grade average on test MAE, so the grade average is used downstream.
 - The policy comparison selects which loans to approve on realised outcomes; it does not re-price loans or model borrower response. Realised RAROC is negative for the whole 2015 book under the configured 4.5% funding and 2% operating cost, so the comparison is about improvement, not absolute profit.
 - Predicted loss under-shoots the riskiest 2015 grades, a vintage-drift effect the validation report documents.
 

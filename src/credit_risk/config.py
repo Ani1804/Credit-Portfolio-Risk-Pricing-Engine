@@ -62,6 +62,7 @@ class Gbm:
     optuna_trials: int
     optuna_timeout_sec: int
     early_stopping_rounds: int
+    max_rounds: int
 
 
 @dataclass(frozen=True)

@@ -1,31 +1,31 @@
 {
-  "scale_to_full_book": 6.666666666666667,
-  "total_exposure": 9529635009.796522,
-  "total_ecl": 234827148.15058878,
+  "scale_to_full_book": 1.0,
+  "total_exposure": 9539622722.23988,
+  "total_ecl": 278068609.1807065,
   "sicr_loans": 0,
   "by_stage": [
     {
       "stage": 1,
-      "loans": 131717,
-      "exposure": 1371949397.7237136,
-      "ecl": 32134238.555551372,
-      "coverage": 0.023422320538109703
+      "loans": 878317,
+      "exposure": 9153797013.885138,
+      "ecl": 252571801.83053327,
+      "coverage": 0.027592025631266916
     },
     {
       "stage": 2,
-      "loans": 5170,
-      "exposure": 57441097.535764635,
-      "ecl": 3041292.175570418,
-      "coverage": 0.05294627550730231
+      "loans": 34252,
+      "exposure": 385442775.2647425,
+      "ecl": 25154577.17691466,
+      "coverage": 0.06526150907780581
     },
     {
       "stage": 3,
-      "loans": 4,
-      "exposure": 54756.21,
-      "ecl": 48541.49146652887,
-      "coverage": 0.8865020326740815
+      "loans": 40,
+      "exposure": 382933.09,
+      "ecl": 342230.1732585642,
+      "coverage": 0.8937074966766757
     }
   ],
   "coverage_monotone": true,
-  "n_scored": 136891
+  "n_scored": 912609
 }

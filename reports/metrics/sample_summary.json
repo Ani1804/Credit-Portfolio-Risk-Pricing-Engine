@@ -1,7 +1,7 @@
 {
   "train": {
-    "rows": 26314,
-    "default_rate": 0.12818270921707153,
+    "rows": 175426,
+    "default_rate": 0.12630397081375122,
     "years": [
       2007,
       2008,
@@ -13,22 +13,22 @@
     ]
   },
   "valid": {
-    "rows": 24386,
-    "default_rate": 0.13454441726207733,
+    "rows": 162570,
+    "default_rate": 0.1372639536857605,
     "years": [
       2014
     ]
   },
   "test": {
-    "rows": 42454,
-    "default_rate": 0.14783059060573578,
+    "rows": 283026,
+    "default_rate": 0.14886264503002167,
     "years": [
       2015
     ]
   },
   "total": {
-    "rows": 93154,
-    "default_rate": 0.1388024091720581
+    "rows": 621022,
+    "default_rate": 0.13945399224758148
   },
-  "dev_mode": true
+  "dev_mode": false
 }

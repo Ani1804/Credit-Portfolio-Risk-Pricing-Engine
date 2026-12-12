@@ -1,19 +1,19 @@
 {
   "ead_basis": "default_timing",
   "ead_12m": {
-    "portfolio_el": 52791703.54850119,
-    "el_rate": 0.09753279648948908
+    "portfolio_el": 395988542.65726674,
+    "el_rate": 0.10925929289789267
   },
   "ead_default_timing": {
-    "portfolio_el": 36106617.40895792,
-    "el_rate": 0.06670706059781467
+    "portfolio_el": 266518723.45899516,
+    "el_rate": 0.07353659041186514
   },
-  "portfolio_el": 36106617.40895792,
-  "realised_loss": 41030291.59049946,
-  "exposure": 541271300.0,
-  "el_rate": 0.06670706059781467,
-  "realised_rate": 0.07580356023033082,
-  "el_vs_realised_rel": -0.12000095516458897,
-  "ead_obs_over_scheduled_median": 0.9999989106469505,
+  "portfolio_el": 266518723.45899516,
+  "realised_loss": 274011580.60079765,
+  "exposure": 3624300800.0,
+  "el_rate": 0.07353659041186514,
+  "realised_rate": 0.0756039842500925,
+  "el_vs_realised_rel": -0.02734503821106271,
+  "ead_obs_over_scheduled_median": 0.9999987939368249,
   "within_25pct": true
 }

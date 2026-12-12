@@ -2,19 +2,19 @@
 
 EL = PD x LGD x EAD, with PD the calibrated lifetime (36-month) default probability and EAD per `el.ead_basis = default_timing`.
 
-Test portfolio: exposure 541,271,300, predicted EL 36,106,617 (6.67%), realised loss 41,030,292 (7.58%); predicted is -12.0% vs realised.
+Test portfolio: exposure 3,624,300,800, predicted EL 266,518,723 (7.35%), realised loss 274,011,581 (7.56%); predicted is -2.7% vs realised.
 
-Alternative EAD basis (12m): EL rate 9.75%.
+Alternative EAD basis (12m): EL rate 10.93%.
 Observed EAD at default is 1.00x the scheduled balance at the default month (median).
 
 | Grade | Loans | EL rate | Realised rate | Mean PD | Mean LGD |
 |---|---|---|---|---|---|
-| A | 10,469 | 3.53% | 2.33% | 7.72% | 91.0% |
-| B | 13,769 | 5.71% | 5.84% | 12.33% | 89.8% |
-| C | 11,750 | 8.59% | 10.11% | 16.47% | 89.3% |
-| D | 4,861 | 10.69% | 15.25% | 19.95% | 89.6% |
-| E | 1,370 | 13.26% | 21.70% | 23.41% | 88.2% |
-| F | 200 | 15.29% | 26.21% | 26.26% | 87.1% |
-| G | 35 | 14.82% | 18.48% | 26.07% | 87.4% |
+| A | 70,118 | 3.72% | 2.35% | 7.97% | 90.7% |
+| B | 91,725 | 6.43% | 5.66% | 13.53% | 89.9% |
+| C | 77,423 | 9.35% | 10.26% | 18.24% | 89.4% |
+| D | 32,711 | 12.11% | 15.28% | 21.85% | 89.3% |
+| E | 9,443 | 14.15% | 20.13% | 24.99% | 88.7% |
+| F | 1,361 | 17.56% | 27.77% | 28.04% | 88.0% |
+| G | 245 | 19.57% | 33.48% | 30.76% | 90.8% |
 
 ![el](figures/el_vs_realised_by_grade.png)

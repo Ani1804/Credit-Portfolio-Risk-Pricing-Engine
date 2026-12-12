@@ -1,14 +1,14 @@
 # IFRS 9 expected credit loss
 
-Open book at 2018-12-01: 136,891 loans scored (dev sample, results scaled x6.7); exposure 9,529,635,010, ECL 234,827,148 (2.46%).
+Open book at 2018-12-01: 912,609 loans scored; exposure 9,539,622,722, ECL 278,068,609 (2.91%).
 
 Staging: Stage 1 current; Stage 2 in grace / 16-30 / 31-120 days late (30 dpd backstop) or remaining-life PD above 3x origination PD (0 loans by SICR alone, because origination-only PD cannot deteriorate); Stage 3 Default status.
 
 | Stage | Loans | Exposure | ECL | Coverage |
 |---|---|---|---|---|
-| 1 | 131,717 | 9,146,329,318 | 214,228,257 | 2.34% |
-| 2 | 5,170 | 382,940,650 | 20,275,281 | 5.29% |
-| 3 | 4 | 365,041 | 323,610 | 88.65% |
+| 1 | 878,317 | 9,153,797,014 | 252,571,802 | 2.76% |
+| 2 | 34,252 | 385,442,775 | 25,154,577 | 6.53% |
+| 3 | 40 | 382,933 | 342,230 | 89.37% |
 
 Coverage rises from Stage 1 to Stage 2 to Stage 3.
 

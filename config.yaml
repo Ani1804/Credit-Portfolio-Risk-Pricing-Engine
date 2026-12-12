@@ -1,5 +1,5 @@
 random_state: 42
-dev_mode: true            # set false for the final run of each phase
+dev_mode: false           # full data (final run)
 dev_sample_frac: 0.15
 paths: {raw: data/raw, interim: data/interim, processed: data/processed, artifacts: artifacts, reports: reports}
 sample:
@@ -14,6 +14,7 @@ gbm:
   optuna_trials: 40
   optuna_timeout_sec: 2400
   early_stopping_rounds: 100
+  max_rounds: 450           # caps tree count so the exported model stays under the web size limit
 finance:
   cost_of_funds: 0.045      # annual
   operating_cost: 0.02      # annual, % of balance

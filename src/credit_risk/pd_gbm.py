@@ -30,8 +30,8 @@ def base_params(cfg: Config, names: list[str]) -> dict[str, Any]:
             "num_threads": 4, "cat_smooth": 20, "min_data_per_group": 100, "max_cat_threshold": 16}
 
 
-def _fit(params: dict[str, Any], dtrain: lgb.Dataset, dvalid: lgb.Dataset, cfg: Config, rounds: int = 3000) -> lgb.Booster:
-    return lgb.train(params, dtrain, num_boost_round=rounds, valid_sets=[dvalid],
+def _fit(params: dict[str, Any], dtrain: lgb.Dataset, dvalid: lgb.Dataset, cfg: Config, rounds: int | None = None) -> lgb.Booster:
+    return lgb.train(params, dtrain, num_boost_round=rounds or cfg.gbm.max_rounds, valid_sets=[dvalid],
                      callbacks=[lgb.early_stopping(cfg.gbm.early_stopping_rounds, verbose=False)])
 
 
@@ -43,8 +43,8 @@ def tune(cfg: Config, dtrain: lgb.Dataset, dvalid: lgb.Dataset, names: list[str]
     def objective(trial: optuna.Trial) -> float:
         p = dict(fixed)
         p.update({
-            "num_leaves": trial.suggest_int("num_leaves", 8, 96),
-            "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.1, log=True),
+            "num_leaves": trial.suggest_int("num_leaves", 8, 40),
+            "learning_rate": trial.suggest_float("learning_rate", 0.03, 0.15, log=True),
             "min_child_samples": trial.suggest_int("min_child_samples", 50, 600),
             "feature_fraction": trial.suggest_float("feature_fraction", 0.5, 1.0),
             "bagging_fraction": trial.suggest_float("bagging_fraction", 0.5, 1.0),
