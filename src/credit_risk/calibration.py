@@ -116,7 +116,10 @@ def run(cfg: Config) -> dict[str, Any]:
 def main() -> None:
     """Entry point."""
     setup_logging()
-    run(load_config())
+    # import by package path so pickled classes resolve outside `python -m`
+    from credit_risk.calibration import run as _run
+
+    _run(load_config())
 
 
 if __name__ == "__main__":

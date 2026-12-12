@@ -16,7 +16,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 7 — EAD & EL (dev sample): predicted EL 36.1M vs realised 41.0M (-12.0%); default-timing EAD basis chosen (12m basis was +28.7%)
 - [ ] Phase 8 — Pricing, RAROC, approval policy
 - [x] Phase 9 — Survival (dev sample): Cox test C-index 0.660; m36 gap vs KM within 3pp for A-C, 4-9pp for D-F (2015 vintage deterioration; recheck on full data)
-- [ ] Phase 10 — Basel capital
+- [x] Phase 10 — Capital (dev sample): K = 9.61% of EAD, RWA 547M on 2015 test book; PD=0.02,LGD=0.9 -> K 0.0928
 - [ ] Phase 11 — IFRS 9 ECL
 - [ ] Phase 12 — Stress test & Monte Carlo
 - [ ] Phase 13 — Validation report
