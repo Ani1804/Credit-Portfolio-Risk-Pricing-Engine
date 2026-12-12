@@ -15,7 +15,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 6 — LGD (dev sample): mean LGD 0.891; model MAE 0.0835 vs grade benchmark 0.0819 (not better on 3.4k defaults; recheck on full data, downstream uses the better one)
 - [x] Phase 7 — EAD & EL (dev sample): predicted EL 36.1M vs realised 41.0M (-12.0%); default-timing EAD basis chosen (12m basis was +28.7%)
 - [ ] Phase 8 — Pricing, RAROC, approval policy
-- [ ] Phase 9 — Survival / lifetime PD
+- [x] Phase 9 — Survival (dev sample): Cox test C-index 0.660; m36 gap vs KM within 3pp for A-C, 4-9pp for D-F (2015 vintage deterioration; recheck on full data)
 - [ ] Phase 10 — Basel capital
 - [ ] Phase 11 — IFRS 9 ECL
 - [ ] Phase 12 — Stress test & Monte Carlo
