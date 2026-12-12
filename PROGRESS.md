@@ -14,7 +14,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 5 — PD (dev sample): scorecard test AUC 0.663, LightGBM test AUC 0.673, calibrated mean-PD gap -1.1pp; final full-data rerun pending
 - [x] Phase 6 — LGD (dev sample): mean LGD 0.891; model MAE 0.0835 vs grade benchmark 0.0819 (not better on 3.4k defaults; recheck on full data, downstream uses the better one)
 - [x] Phase 7 — EAD & EL (dev sample): predicted EL 36.1M vs realised 41.0M (-12.0%); default-timing EAD basis chosen (12m basis was +28.7%)
-- [ ] Phase 8 — Pricing, RAROC, approval policy
+- [x] Phase 8 — Pricing (dev sample): break-even policy lifts realised RAROC -13.2% to -10.2% (+3.0pp, +22% rel.); 71% loans under break-even; all realised RAROC negative under 4.5% funding + 2% opex on 2015 vintage
 - [x] Phase 9 — Survival (dev sample): Cox test C-index 0.660; m36 gap vs KM within 3pp for A-C, 4-9pp for D-F (2015 vintage deterioration; recheck on full data)
 - [x] Phase 10 — Capital (dev sample): K = 9.61% of EAD, RWA 547M on 2015 test book; PD=0.02,LGD=0.9 -> K 0.0928
 - [ ] Phase 11 — IFRS 9 ECL
