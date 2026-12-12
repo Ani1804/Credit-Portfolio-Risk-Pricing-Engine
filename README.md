@@ -2,7 +2,7 @@
 
 I built an end-to-end consumer credit risk system on the public Lending Club loan book (2.26 million loans, 2007 to 2018). Loan-level models for probability of default, loss given default and exposure at default feed expected loss, risk-based pricing with RAROC, IFRS 9 provisions, Basel capital and macro stress tests. Everything is trained on origination data only and judged out of time: train on 2007 to 2013 vintages, tune on 2014, test on 2015. The web app runs the trained models in the browser.
 
-**Live demo:** _add your Vercel link here after deploying_ · **Source:** [Ani1804/Credit-Portfolio-Risk-Pricing-Engine](https://github.com/Ani1804/Credit-Portfolio-Risk-Pricing-Engine)
+**Live demo:** [ani1804.github.io/Credit-Portfolio-Risk-Pricing-Engine](https://ani1804.github.io/Credit-Portfolio-Risk-Pricing-Engine/) · **Source:** [Ani1804/Credit-Portfolio-Risk-Pricing-Engine](https://github.com/Ani1804/Credit-Portfolio-Risk-Pricing-Engine)
 
 <p align="center">
   <picture>
@@ -74,9 +74,12 @@ cd web && npm install && npm run dev
 
 Python 3.11 and Node 20+ are needed; on macOS LightGBM also needs `brew install libomp`. All tunable numbers (rates, costs, split years, trial counts) are in `config.yaml`. The pipeline diagram is TikZ: `docs/diagrams/build.sh` rebuilds the SVGs (needs `tectonic` and `poppler`).
 
-## Deploy on Vercel
+## Deploy
 
-Push to GitHub, then on vercel.com choose **Add New Project**, import the repo, set **Root Directory** to `web`, keep the Next.js framework preset and deploy. The site is a static export with no server; all numbers are precomputed JSON in `web/public/data`.
+The site is a static export with no server; all numbers are precomputed JSON in `web/public/data`.
+
+- **GitHub Pages (used for the live demo).** In the repo, open Settings, then Pages, and set the source to GitHub Actions. The workflow in `.github/workflows/pages.yml` builds `web/` and deploys it on every push to `main`.
+- **Vercel (optional).** Choose Add New Project, import the repo, set the Root Directory to `web`, keep the Next.js preset and deploy.
 
 ## Repository layout
 

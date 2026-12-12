@@ -48,7 +48,7 @@ def main() -> None:
 
 {pitch}
 
-**Live demo:** _add your Vercel link here after deploying_ · **Source:** [{REPO.split('github.com/')[1]}]({REPO})
+**Live demo:** [ani1804.github.io/Credit-Portfolio-Risk-Pricing-Engine](https://ani1804.github.io/Credit-Portfolio-Risk-Pricing-Engine/) · **Source:** [{REPO.split('github.com/')[1]}]({REPO})
 
 <p align="center">
   <picture>
@@ -120,9 +120,12 @@ cd web && npm install && npm run dev
 
 Python 3.11 and Node 20+ are needed; on macOS LightGBM also needs `brew install libomp`. All tunable numbers (rates, costs, split years, trial counts) are in `config.yaml`. The pipeline diagram is TikZ: `docs/diagrams/build.sh` rebuilds the SVGs (needs `tectonic` and `poppler`).
 
-## Deploy on Vercel
+## Deploy
 
-Push to GitHub, then on vercel.com choose **Add New Project**, import the repo, set **Root Directory** to `web`, keep the Next.js framework preset and deploy. The site is a static export with no server; all numbers are precomputed JSON in `web/public/data`.
+The site is a static export with no server; all numbers are precomputed JSON in `web/public/data`.
+
+- **GitHub Pages (used for the live demo).** In the repo, open Settings, then Pages, and set the source to GitHub Actions. The workflow in `.github/workflows/pages.yml` builds `web/` and deploys it on every push to `main`.
+- **Vercel (optional).** Choose Add New Project, import the repo, set the Root Directory to `web`, keep the Next.js preset and deploy.
 
 ## Repository layout
 
