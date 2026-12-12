@@ -12,7 +12,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 3 — EDA: 10 figures, 8 numeric findings (vintage default vs unemployment corr -0.77: expect satellite-sign fallback in Phase 12)
 - [x] Phase 4 — Features: 41 features, 19 with IV >= 0.02 (fico_mid IV 0.149); WoE binner + tests
 - [x] Phase 5 — PD (dev sample): scorecard test AUC 0.663, LightGBM test AUC 0.673, calibrated mean-PD gap -1.1pp; final full-data rerun pending
-- [ ] Phase 6 — LGD
+- [x] Phase 6 — LGD (dev sample): mean LGD 0.891; model MAE 0.0835 vs grade benchmark 0.0819 (not better on 3.4k defaults; recheck on full data, downstream uses the better one)
 - [ ] Phase 7 — EAD & Expected Loss
 - [ ] Phase 8 — Pricing, RAROC, approval policy
 - [ ] Phase 9 — Survival / lifetime PD
