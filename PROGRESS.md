@@ -19,7 +19,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 10 — Capital (dev sample): K = 9.61% of EAD, RWA 547M on 2015 test book; PD=0.02,LGD=0.9 -> K 0.0928
 - [x] Phase 11 — IFRS 9 (dev sample, scaled): coverage S1 2.34% < S2 5.29% < S3 88.7%; total ECL 235M on 9.5B; 0 SICR-only loans (origination-only PD)
 - [x] Phase 12 — Stress (dev sample): satellite b=0.097 (CI 0.094-0.100); EL rate 6.7% -> 8.4% -> 10.6% (baseline/adverse/severe); MC mean within 0.2% of EL, 99.9% VaR 59.5M
-- [ ] Phase 13 — Validation report
+- [x] Phase 13 — Validation report generated from metrics JSON (HL p<0.001 on dev sample; PSI all stable)
 - [ ] Phase 14 — Web export
 - [ ] Phase 15 — Frontend
 - [ ] Phase 16 — Final run, README
