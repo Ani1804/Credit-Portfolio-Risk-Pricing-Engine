@@ -1,0 +1,25 @@
+# data and build outputs
+data/
+artifacts/
+*.parquet
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web/.next/
+web/out/
+web/test-results/
+web/playwright-report/
+.env
+.DS_Store
+# local tooling and kit files
+CLAUDE.md
+.claude/
+.agents/
+skills-lock.json
+credit-risk-claude-code-kit.zip
+credit-risk-claude-code-kit/
+PLAN.md
+synthetic/
