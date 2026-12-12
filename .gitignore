@@ -24,3 +24,6 @@ credit-risk-claude-code-kit/
 PLAN.md
 synthetic/
 archive/
+docs/diagrams/build/
+next-env.d.ts
+*.tsbuildinfo

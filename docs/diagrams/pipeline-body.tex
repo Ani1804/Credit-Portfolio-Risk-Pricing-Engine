@@ -1,0 +1,36 @@
+% Pipeline diagram body. Colours come from inkcol, mutecol, acccol, set by the wrapper files.
+\usetikzlibrary{arrows.meta,positioning,calc}
+\tikzset{
+  box/.style={draw=inkcol, line width=0.5pt, rounded corners=1.5pt, minimum height=1.25cm, text width=2.55cm, align=center, inner sep=3pt, text=inkcol, font=\footnotesize},
+  usebox/.style={box, text width=3.55cm, minimum height=1.9cm},
+  hot/.style={box, draw=acccol, line width=0.9pt},
+  tag/.style={font=\scriptsize\ttfamily, text=mutecol, align=center},
+  flow/.style={-{Stealth[length=4pt,width=3.4pt]}, line width=0.5pt, draw=inkcol},
+  lab/.style={font=\scriptsize\ttfamily, text=mutecol, align=center, inner sep=1pt},
+}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % row 1: the loan-level models
+  \node[box] (data) at (0,0) {\textbf{Loans}\\[-1pt]$n=2.26\times10^{6}$\\[-1pt]{\scriptsize 2007--2018}};
+  \node[box] (feat) at (3.05,0) {\textbf{Features}\\[-1pt]{\scriptsize origination only}\\[-1pt]{\scriptsize $\mathbf{x}_i$, WoE bins}};
+  \node[box] (pd)   at (6.1,0) {\textbf{PD}\\[-1pt]$p_i=g\!\left(f(\mathbf{x}_i)\right)$\\[-1pt]{\scriptsize monotone GBM, calibrated}};
+  \node[box] (lgd)  at (9.15,0) {\textbf{LGD}\\[-1pt]$\ell_i=(1-r_i)+r_i\,\bar{\ell}_i$\\[-1pt]{\scriptsize two-stage recovery}};
+  \node[box] (ead)  at (12.2,0) {\textbf{EAD}\\[-1pt]$E_i=B_i(k)$\\[-1pt]{\scriptsize amortisation schedule}};
+  \node[hot] (el)   at (15.25,0) {\textbf{Expected loss}\\[-1pt]$\mathrm{EL}_i=p_i\,\ell_i\,E_i$};
+  \foreach \a/\b in {data/feat,feat/pd,pd/lgd,lgd/ead,ead/el} \draw[flow] (\a) -- (\b);
+  % bus down to the four uses
+  \coordinate (bus) at (15.25,-2.0);
+  \draw[draw=inkcol, line width=0.5pt] (el.south) -- (bus);
+  \draw[draw=inkcol, line width=0.5pt] (1.775,-2.0) -- (bus);
+  % row 2: the four uses
+  \node[usebox] (price) at (1.775,-4.0) {\textbf{Pricing and RAROC}\\[1pt]$a^{*}:\ \pi(a^{*})=h\,K$\\[1pt]$\mathrm{RAROC}=\dfrac{\pi(a)}{K}$};
+  \node[usebox] (ifrs)  at (5.9,-4.0) {\textbf{IFRS 9 ECL}\\[1pt]$\displaystyle\sum_{t}\mathrm{PD}_t\,\ell\,E_t\,\delta_t$\\[1pt]{\scriptsize stages 1, 2, 3}};
+  \node[usebox] (cap)   at (10.025,-4.0) {\textbf{Basel capital}\\[1pt]$K=\ell\,[\Phi(z)-p]$\\[1pt]{\scriptsize $z=\dfrac{\Phi^{-1}(p)+\sqrt{R}\,\Phi^{-1}(q)}{\sqrt{1-R}}$}};
+  \node[usebox] (str)   at (14.15,-4.0) {\textbf{Stress and VaR}\\[1pt]$\mathrm{logit}\,p^{s}=\mathrm{logit}\,p+b\,\Delta u$\\[1pt]{\scriptsize Vasicek Monte Carlo}};
+  \foreach \n in {price,ifrs,cap,str} \draw[flow] (\n |- 0,-2.0) -- (\n.north);
+  \draw[draw=inkcol, line width=0.5pt] (price |- 0,-2.0) -- (str |- 0,-2.0);
+  % delivery
+  \node[box, text width=15.1cm, minimum height=1.05cm] (web) at (7.9,-6.9) {\textbf{Static web app}\quad{\scriptsize models exported as JSON; the loan pricer runs them in the browser}};
+  \foreach \n in {price,ifrs,cap,str} \draw[flow] (\n.south) -- (\n |- web.north);
+  \node[lab, anchor=south west] at (-1.1,0.95) {loan level};
+  \node[lab, anchor=south west] at (-1.1,-2.85) {portfolio level};
+\end{tikzpicture}
