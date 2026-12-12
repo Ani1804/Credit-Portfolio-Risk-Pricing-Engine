@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { z } from "zod";
+import { BASE } from "@/lib/base";
 import { FILE_SCHEMAS } from "@/lib/schemas";
 
 type File = keyof typeof FILE_SCHEMAS;
@@ -13,7 +14,7 @@ const cache = new Map<string, Promise<unknown>>();
 export function loadData<F extends File>(file: F): Promise<Out<F>> {
   let p = cache.get(file);
   if (!p) {
-    p = fetch(`/data/${file}`).then(async (r) => {
+    p = fetch(`${BASE}/data/${file}`).then(async (r) => {
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return FILE_SCHEMAS[file].parse(await r.json());
     });

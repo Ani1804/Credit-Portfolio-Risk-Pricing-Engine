@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PageHeader } from "@/components/page";
+import { BASE } from "@/lib/base";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -11,7 +12,7 @@ export default function MethodologyPage() {
   const [md, setMd] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    fetch("/data/methodology.md").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }).then(setMd, (e: unknown) => setErr(e instanceof Error ? e.message : String(e)));
+    fetch(`${BASE}/data/methodology.md`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); }).then(setMd, (e: unknown) => setErr(e instanceof Error ? e.message : String(e)));
   }, []);
   const toc = useMemo(() => (md ? [...md.matchAll(/^## (.+)$/gm)].map((m) => m[1]) : []), [md]);
   const body = md ? md.replace(/^# .+\n/, "") : "";

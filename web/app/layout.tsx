@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/jetbrains-mono";
 import { MobileBar, Sidebar } from "@/components/nav";
+import { BASE } from "@/lib/base";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   title: { default: "Credit Portfolio Risk & Pricing Engine", template: "%s | Credit Risk & Pricing Engine" },
   description:
     "Loan-level PD, LGD and EAD models on Lending Club data with risk-based pricing, RAROC, IFRS 9 ECL, Basel capital and macro stress tests. The loan pricer runs the trained models in the browser.",
-  openGraph: { title: "Credit Portfolio Risk & Pricing Engine", description: "Calibrated PD, LGD and EAD models with pricing, capital and stress testing.", images: ["/og.png"], type: "website" },
-  icons: { icon: "/favicon.svg" },
+  openGraph: { title: "Credit Portfolio Risk & Pricing Engine", description: "Calibrated PD, LGD and EAD models with pricing, capital and stress testing.", images: [`${BASE}/og.png`], type: "website" },
+  icons: { icon: `${BASE}/favicon.svg` },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 

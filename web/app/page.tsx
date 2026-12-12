@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { BASE } from "@/lib/base";
 import { DataBoundary, Kpi, KpiRow, Method, PageHeader } from "@/components/page";
 import { dec, pct, pctSigned, usd } from "@/lib/format";
 import type { Kpis } from "@/lib/schemas";
@@ -9,8 +10,8 @@ import { useData } from "@/lib/use-data";
 function Pipeline() {
   return (
     <figure className="overflow-x-auto" aria-label="Model pipeline">
-      <Image src="/diagrams/pipeline-light.svg" alt="Flow from loans through features, PD, LGD and EAD to expected loss, then to pricing and RAROC, IFRS 9 ECL, Basel capital, and stress and VaR, delivered as a static web app" width={792} height={420} unoptimized className="theme-light-only h-auto w-full min-w-[720px]" />
-      <Image src="/diagrams/pipeline-dark.svg" alt="" aria-hidden width={792} height={420} unoptimized className="theme-dark-only h-auto w-full min-w-[720px]" />
+      <Image src={`${BASE}/diagrams/pipeline-light.svg`} alt="Flow from loans through features, PD, LGD and EAD to expected loss, then to pricing and RAROC, IFRS 9 ECL, Basel capital, and stress and VaR, delivered as a static web app" width={792} height={420} unoptimized className="theme-light-only h-auto w-full min-w-[720px]" />
+      <Image src={`${BASE}/diagrams/pipeline-dark.svg`} alt="" aria-hidden width={792} height={420} unoptimized className="theme-dark-only h-auto w-full min-w-[720px]" />
     </figure>
   );
 }
