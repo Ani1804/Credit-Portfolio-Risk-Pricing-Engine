@@ -1,0 +1,19 @@
+{
+  "ead_basis": "default_timing",
+  "ead_12m": {
+    "portfolio_el": 52791703.54850119,
+    "el_rate": 0.09753279648948908
+  },
+  "ead_default_timing": {
+    "portfolio_el": 36106617.40895792,
+    "el_rate": 0.06670706059781467
+  },
+  "portfolio_el": 36106617.40895792,
+  "realised_loss": 41030291.59049946,
+  "exposure": 541271300.0,
+  "el_rate": 0.06670706059781467,
+  "realised_rate": 0.07580356023033082,
+  "el_vs_realised_rel": -0.12000095516458897,
+  "ead_obs_over_scheduled_median": 0.9999989106469505,
+  "within_25pct": true
+}

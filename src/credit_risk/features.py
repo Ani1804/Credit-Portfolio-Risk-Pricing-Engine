@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from credit_risk.config import Config, load_config, setup_logging
+from credit_risk.ead import annuity_payment
 from credit_risk.io import read_parquet, write_json, write_parquet
 from credit_risk.woe import WoEBinner
 
@@ -56,12 +57,6 @@ def assert_no_leakage(names: list[str]) -> None:
     bad = [n for n in names if is_banned(n) or n in PRICING_ONLY]
     if bad:
         raise AssertionError(f"leakage: banned columns in feature list: {bad}")
-
-
-def annuity_payment(principal: np.ndarray | float, annual_rate: float, n_months: int) -> np.ndarray | float:
-    """Level monthly payment of an amortising loan (annual_rate as a fraction)."""
-    r = annual_rate / 12.0
-    return principal * r / (1 - (1 + r) ** (-n_months))
 
 
 def attach_context(df: pd.DataFrame, macro: pd.DataFrame) -> pd.DataFrame:

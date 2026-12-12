@@ -33,7 +33,7 @@ data:
   max_missing_frac: 0.60        # origination features above this missing rate are dropped
   macro_fallback: false
 el:
-  ead_basis: "12m"              # "12m" (plan default) or "default_timing"
+  ead_basis: "default_timing"   # "12m" (plan default; overstated EL by 29% on test) or "default_timing"
 survival:
   train_rows: 200000
 synthetic:                       # overrides applied when CREDIT_RISK_SYNTHETIC=1
