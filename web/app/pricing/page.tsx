@@ -29,20 +29,20 @@ function Dumbbell({ rows }: { rows: Row[] }) {
       {ticks.map((t) => (
         <g key={t}>
           <line x1={x(t / 100)} x2={x(t / 100)} y1={padT} y2={H - padB} stroke="var(--grid)" />
-          <text x={x(t / 100)} y={H - padB + 14} textAnchor="middle" fontSize="11" fill="var(--muted)">{t}%</text>
+          <text x={x(t / 100)} y={H - padB + 14} textAnchor="middle" fontSize="12" fill="var(--muted-foreground)">{t}%</text>
         </g>
       ))}
-      <text x={(padL + W - padR) / 2} y={H - 6} textAnchor="middle" fontSize="11" fill="var(--muted)">Annual percentage rate</text>
+      <text x={(padL + W - padR) / 2} y={H - 6} textAnchor="middle" fontSize="12" fill="var(--muted-foreground)">Annual percentage rate</text>
       {rows.map((r, i) => {
         const y = padT + i * rowH + rowH / 2;
         const under = r.break_even > r.lc_apr;
         return (
           <g key={r.grade}>
-            <text x={padL - 14} y={y + 4} textAnchor="end" fontSize="12" fontWeight="600" fill="var(--fg)">{r.grade}</text>
+            <text x={padL - 14} y={y + 4} textAnchor="end" fontSize="13" fontWeight="600" fill="var(--foreground)">{r.grade}</text>
             <line x1={x(r.lc_apr)} x2={x(r.break_even)} y1={y} y2={y} stroke={under ? C.loss : C.gain} strokeWidth="3" strokeLinecap="round" opacity="0.55" />
             <circle cx={x(r.lc_apr)} cy={y} r="6" fill={C.neutral} stroke="var(--card)" strokeWidth="2"><title>{`Grade ${r.grade}: Lending Club ${pct(r.lc_apr)}`}</title></circle>
             <circle cx={x(r.break_even)} cy={y} r="6" fill={C.accent} stroke="var(--card)" strokeWidth="2"><title>{`Grade ${r.grade}: break-even ${pct(r.break_even)}`}</title></circle>
-            <text x={Math.max(x(r.lc_apr), x(r.break_even)) + 12} y={y + 4} fontSize="11" fill="var(--muted)">{bp(r.underpricing_bp)}</text>
+            <text x={Math.max(x(r.lc_apr), x(r.break_even)) + 12} y={y + 4} fontSize="12" fill="var(--muted-foreground)">{bp(r.underpricing_bp)}</text>
           </g>
         );
       })}

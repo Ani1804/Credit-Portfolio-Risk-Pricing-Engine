@@ -1,46 +1,16 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { DataBoundary, Kpi, KpiRow, Method, PageHeader } from "@/components/page";
 import { dec, pct, pctSigned, usd } from "@/lib/format";
 import type { Kpis } from "@/lib/schemas";
 import { useData } from "@/lib/use-data";
 
-function Box({ label, sub, href }: { label: string; sub: string; href?: string }) {
-  const inner = (
-    <div className="flex h-full min-w-[7.5rem] flex-col justify-center rounded-md border border-strong bg-card px-3 py-2.5 transition-colors hover:border-accent">
-      <div className="text-sm font-medium">{label}</div>
-      <div className="text-xs text-faint">{sub}</div>
-    </div>
-  );
-  return href ? <Link href={href} className="block rounded-md">{inner}</Link> : inner;
-}
-const Arrow = () => (
-  <svg aria-hidden width="22" height="12" viewBox="0 0 22 12" className="mx-auto shrink-0 text-faint">
-    <path d="M0 6h18M14 2l5 4-5 4" fill="none" stroke="currentColor" strokeWidth="1.4" />
-  </svg>
-);
-
 function Pipeline() {
   return (
-    <figure className="rounded-lg border border-border bg-card p-4" aria-label="Model pipeline">
-      <div className="flex flex-wrap items-stretch gap-x-1 gap-y-3">
-        <Box label="Loan data" sub="Origination only" />
-        <Arrow />
-        <Box label="PD" sub="Default probability" href="/models/" />
-        <Arrow />
-        <Box label="LGD" sub="Two-stage recovery" href="/models/" />
-        <Arrow />
-        <Box label="EAD" sub="Amortisation" />
-        <Arrow />
-        <Box label="Expected loss" sub="PD x LGD x EAD" href="/portfolio/" />
-      </div>
-      <div className="my-3 ml-4 h-4 w-px bg-strong md:ml-[calc(100%-4.5rem)]" aria-hidden />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Box label="Pricing and RAROC" sub="Break-even APR" href="/pricing/" />
-        <Box label="IFRS 9 ECL" sub="Stages 1 to 3" href="/ifrs9/" />
-        <Box label="Basel capital" sub="IRB retail formula" href="/portfolio/" />
-        <Box label="Stress and VaR" sub="Unemployment shock" href="/stress/" />
-      </div>
+    <figure className="overflow-x-auto" aria-label="Model pipeline">
+      <Image src="/diagrams/pipeline-light.svg" alt="Flow from loans through features, PD, LGD and EAD to expected loss, then to pricing and RAROC, IFRS 9 ECL, Basel capital, and stress and VaR, delivered as a static web app" width={792} height={420} unoptimized className="theme-light-only h-auto w-full min-w-[720px]" />
+      <Image src="/diagrams/pipeline-dark.svg" alt="" aria-hidden width={792} height={420} unoptimized className="theme-dark-only h-auto w-full min-w-[720px]" />
     </figure>
   );
 }
@@ -67,7 +37,7 @@ export default function Overview() {
       <DataBoundary state={s}>
         {(k) => (
           <>
-            <p className="mb-6 max-w-3xl text-sm">
+            <p className="mb-10 max-w-2xl text-sm">
               Trained on 2007 to 2013 vintages, tuned on 2014 and tested on 2015, the models score each loan using only information known at origination.
               On the {k.test_loans.toLocaleString()} test loans, predicted expected loss is {pctSigned(k.el_vs_realised)} against realised loss, and a severe unemployment shock lifts the
               portfolio loss rate from {pct(k.baseline_el_rate, 1)} to {pct(k.stressed_el_rate, 1)}.
@@ -80,16 +50,18 @@ export default function Overview() {
               <Kpi label="99.9% credit VaR" value={usd(k.var_999)} context={`Severe ${usd(k.var_999_severe)}`} />
               <Kpi label="LGD error (MAE)" value={dec(k.lgd_mae, 4)} context={`Grade average ${dec(k.lgd_mae_benchmark, 4)}`} />
             </KpiRow>
-            <h2 className="mb-2 text-sm font-semibold">How the pieces fit</h2>
+            <h2 className="mb-4 border-t border-border pt-4 text-sm font-semibold">How the pieces fit</h2>
             <Pipeline />
-            <h2 className="mb-2 mt-8 text-sm font-semibold">Pages</h2>
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <h2 className="mb-2 mt-12 border-t border-border pt-4 text-sm font-semibold">Pages</h2>
+            <ul className="grid gap-x-10 sm:grid-cols-2">
               {SECTIONS(k).map((x) => (
-                <li key={x.href}>
-                  <Link href={x.href} className="flex h-full flex-col rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-accent">
-                    <span className="text-sm font-medium">{x.title}</span>
-                    <span className="mt-0.5 flex-1 text-xs text-muted">{x.text}</span>
-                    <span className="mt-2 text-xs font-medium text-accent tabular-nums">{x.fig}</span>
+                <li key={x.href} className="border-b border-border">
+                  <Link href={x.href} className="group flex items-baseline justify-between gap-4 py-3">
+                    <span className="min-w-0">
+                      <span className="link text-sm font-medium">{x.title}</span>
+                      <span className="mt-0.5 block text-[13px] text-muted-foreground">{x.text}</span>
+                    </span>
+                    <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground transition-transform group-hover:-translate-x-1">{x.fig}</span>
                   </Link>
                 </li>
               ))}

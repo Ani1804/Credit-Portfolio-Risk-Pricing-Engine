@@ -1,9 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
-import { Badge } from "@/components/ui/badge";
+import { Status } from "@/components/status";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -59,24 +58,24 @@ function useDebounced<T>(value: T, ms: number): T {
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-md border border-border px-3 py-2.5">
-      <div className="text-xs text-muted">{label}</div>
-      <div className="mt-0.5 text-lg font-semibold leading-tight tabular-nums">{value}</div>
-      {sub && <div className="text-xs text-faint">{sub}</div>}
+    <div className="border-t border-border pt-2.5">
+      <div className="text-[13px] text-muted-foreground">{label}</div>
+      <div className="mt-1 text-xl font-semibold leading-tight tracking-[-0.02em] tabular-nums">{value}</div>
+      {sub && <div className="text-[13px] text-muted-foreground">{sub}</div>}
     </div>
   );
 }
 
 function Reasons({ s }: { s: Scored }) {
   const max = Math.max(...s.reasons.map((r) => r.contribution), 1e-9);
-  if (!s.reasons.length) return <p className="text-sm text-muted">No feature pushes this applicant&apos;s risk above the model baseline.</p>;
+  if (!s.reasons.length) return <p className="text-sm text-muted-foreground">No feature pushes this applicant&apos;s risk above the model baseline.</p>;
   return (
     <ul className="space-y-2" aria-label="Top reasons raising risk">
       {s.reasons.map((r) => (
         <li key={r.feature} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_3.2rem] items-center gap-2 text-sm">
           <span className="truncate">{featureLabel(r.feature)}</span>
-          <span className="h-2 rounded-sm bg-sunken"><span className="block h-2 rounded-sm bg-loss" style={{ width: `${(100 * r.contribution) / max}%` }} /></span>
-          <span className="text-right text-xs tabular-nums text-muted">+{r.contribution.toFixed(2)}</span>
+          <span className="h-1.5 bg-muted"><span className="block h-1.5 bg-loss" style={{ width: `${(100 * r.contribution) / max}%` }} /></span>
+          <span className="text-right text-[13px] tabular-nums text-muted-foreground">+{r.contribution.toFixed(2)}</span>
         </li>
       ))}
     </ul>
@@ -103,7 +102,7 @@ export default function PricerPage() {
     return scoreApplicant(toRaw(deb, spec), Number(deb.apr) / 100, spec, models);
   }, [spec, models, parsed, deb]);
 
-  if (error) return <div role="alert" className="rounded-lg bg-loss-soft px-4 py-3 text-sm text-loss">The pricing models could not load: {error}</div>;
+  if (error) return <div role="alert" className="rounded-lg bg-muted px-4 py-3 text-sm text-loss">The pricing models could not load: {error}</div>;
   if (loading || !spec) {
     return (<><PageHeader title="Loan pricer" description="Loading the trained models." /><div className="grid gap-4 lg:grid-cols-5"><Skeleton className="h-[34rem] lg:col-span-3" /><Skeleton className="h-[34rem] lg:col-span-2" /></div></>);
   }
@@ -118,24 +117,24 @@ export default function PricerPage() {
       <PageHeader title="Loan pricer" description="Enter an applicant and an offered rate; the trained PD and LGD models run in your browser and return expected loss, break-even APR, RAROC and a decision." />
       <SampleNotice meta={spec} />
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Preset applicants">
-        <span className="text-xs text-muted">Presets</span>
+        <span className="text-[13px] text-muted-foreground">Presets</span>
         {Object.entries(PRESETS).map(([k, p]) => (
-          <Button key={k} size="sm" variant={preset === k ? "primary" : "outline"} onClick={() => applyPreset(k)} aria-pressed={preset === k}>{p.label}</Button>
+          <Button key={k} size="sm" variant={preset === k ? "default" : "outline"} onClick={() => applyPreset(k)} aria-pressed={preset === k}>{p.label}</Button>
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
-          <CardHeader><CardTitle>Applicant</CardTitle></CardHeader>
-          <CardContent className="space-y-5">
+        <section className="min-w-0 lg:col-span-3">
+          <h2 className="mb-4 text-sm font-semibold">Applicant</h2>
+          <div className="space-y-7">
             {groups.map((g) => (
               <fieldset key={g} className="min-w-0">
-                <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">{g}</legend>
+                <legend className="mb-3 border-b border-border pb-1 text-[13px] font-medium text-foreground w-full">{g}</legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {spec.form.numeric.filter((f) => f.group === g).map((f) => (
                     <div key={f.name} className="min-w-0">
                       <Label htmlFor={f.name}>{f.label}{f.unit ? ` (${f.unit})` : ""}</Label>
                       <Input id={f.name} inputMode="decimal" value={values[f.name] ?? ""} onChange={(e) => set(f.name, e.target.value)} aria-invalid={!!errors[f.name]} aria-describedby={`${f.name}-msg`} className={cn("mt-1", errors[f.name] && "border-loss")} />
-                      <div id={`${f.name}-msg`} className={cn("mt-0.5 min-h-4 text-xs", errors[f.name] ? "text-loss" : "text-faint")}>{errors[f.name] ?? warn(f.name, f.min, f.max) ?? ""}</div>
+                      <div id={`${f.name}-msg`} className={cn("mt-0.5 min-h-4 text-[13px]", errors[f.name] ? "text-loss" : "text-faint")}>{errors[f.name] ?? warn(f.name, f.min, f.max) ?? ""}</div>
                     </div>
                   ))}
                   {spec.form.categorical.filter((f) => f.group === g).map((f) => (
@@ -151,13 +150,13 @@ export default function PricerPage() {
                 </div>
               </fieldset>
             ))}
-            <fieldset className="min-w-0 border-t border-border pt-4">
-              <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Offer</legend>
+            <fieldset className="min-w-0">
+              <legend className="mb-3 border-b border-border pb-1 text-[13px] font-medium text-foreground w-full">Offer</legend>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="apr">Offered APR (%)</Label>
                   <Input id="apr" inputMode="decimal" value={values.apr ?? ""} onChange={(e) => set("apr", e.target.value)} aria-invalid={!!errors.apr} className={cn("mt-1", errors.apr && "border-loss")} />
-                  <div className={cn("mt-0.5 min-h-4 text-xs", errors.apr ? "text-loss" : "text-faint")}>{errors.apr ?? "Term is fixed at 36 months"}</div>
+                  <div className={cn("mt-0.5 min-h-4 text-[13px]", errors.apr ? "text-loss" : "text-faint")}>{errors.apr ?? "Term is fixed at 36 months"}</div>
                 </div>
                 <div>
                   <Label htmlFor="grade">Lending Club grade</Label>
@@ -165,34 +164,32 @@ export default function PricerPage() {
                     <SelectTrigger id="grade" className="mt-1"><SelectValue /></SelectTrigger>
                     <SelectContent>{spec.form.grades.map((g) => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
                   </Select>
-                  <div className="mt-0.5 text-xs text-faint">Used by the LGD model only</div>
+                  <div className="mt-0.5 text-[13px] text-faint">Used by the LGD model only</div>
                 </div>
               </div>
             </fieldset>
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
         <div className="lg:col-span-2">
-          <Card className="lg:sticky lg:top-6" aria-live="polite">
-            <CardHeader><CardTitle>Result</CardTitle></CardHeader>
-            <CardContent>
+          <section className="lg:sticky lg:top-8" aria-live="polite">
+            <h2 className="mb-4 text-sm font-semibold">Result</h2>
+            <div>
               {!result ? (
-                <p className="text-sm text-muted">Fix the highlighted fields to see a result.</p>
+                <p className="text-sm text-muted-foreground">Fix the highlighted fields to see a result.</p>
               ) : (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between rounded-md border border-border px-3 py-3">
+                  <div className="flex items-start justify-between gap-4 border-t border-foreground pt-3">
                     <div>
-                      <div className="text-xs text-muted">Decision at {values.apr}% APR</div>
-                      <div className="mt-0.5 flex items-center gap-2">
-                        <Badge tone={result.approve ? "gain" : "loss"} className="text-sm">{result.approve ? "Approve" : "Decline"}</Badge>
-                      </div>
+                      <div className="text-[13px] text-muted-foreground">Decision at {values.apr}% APR</div>
+                      <div className="mt-1 text-2xl font-semibold tracking-[-0.03em]"><Status tone={result.approve ? "gain" : "loss"} className="text-2xl font-semibold">{result.approve ? "Approve" : "Decline"}</Status></div>
                     </div>
-                    <div className="max-w-[55%] text-right text-xs text-muted">
+                    <div className="max-w-[55%] text-right text-[13px] text-muted-foreground">
                       {result.approve ? "The offered APR covers break-even and PD is within the cutoff."
                         : result.offeredApr < result.breakEvenApr ? `The offer is ${((result.breakEvenApr - result.offeredApr) * 1e4).toFixed(0)} bp below break-even.` : `PD is above the ${pct(spec.policy.pd_cutoff, 1)} cutoff.`}
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-x-5 gap-y-4">
                     <Stat label="Probability of default" value={pct(result.pd, 1)} sub="Calibrated, 36 months" />
                     <Stat label="Loss given default" value={pct(result.lgd, 1)} />
                     <Stat label="Exposure at default" value={usdFull(result.ead)} />
@@ -200,16 +197,16 @@ export default function PricerPage() {
                     <Stat label="Break-even APR" value={pct(result.breakEvenApr, 2)} sub={`Offered ${pct(result.offeredApr, 2)}`} />
                     <Stat label="RAROC at offer" value={pct(result.raroc, 1)} sub={`Hurdle ${pct(spec.finance.hurdle_rate, 0)}`} />
                   </div>
-                  <div className="text-xs text-muted">Economic capital {usdFull(result.capital)} (Basel K {pct(result.k, 1)} of 12-month exposure). Raw model score {dec(result.rawScore, 3)}.</div>
+                  <div className="text-[13px] text-muted-foreground">Economic capital {usdFull(result.capital)} (Basel K {pct(result.k, 1)} of 12-month exposure). Raw model score {dec(result.rawScore, 3)}.</div>
                   <div>
                     <h3 className="mb-2 text-sm font-semibold">Top reasons raising risk</h3>
                     <Reasons s={result} />
-                    <p className="mt-2 text-xs text-faint">Bars show each feature&apos;s contribution to the model score in log-odds (path attribution).</p>
+                    <p className="mt-2 text-[13px] text-muted-foreground">Bars show each feature&apos;s contribution to the model score in log-odds (path attribution).</p>
                   </div>
                 </div>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </section>
         </div>
       </div>
       <Method>

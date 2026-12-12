@@ -37,7 +37,7 @@ export default function StressPage() {
                     {Object.entries(NAMES).map(([k, l]) => (<TabsTrigger key={k} value={k}>{l} (+{d.mc[k as typeof sc].shock_pp}pp)</TabsTrigger>))}
                   </TabsList>
                 </Tabs>
-                <span className="text-xs text-muted">Shock = rise in the unemployment rate, percentage points</span>
+                <span className="text-[13px] text-muted-foreground">Shock = rise in the unemployment rate, percentage points</span>
               </div>
               <KpiRow>
                 <Kpi label="Expected loss" value={usd(cur.el)} context={sc === "baseline" ? "Reference scenario" : `${pctSigned(cur.el / base.el - 1, 0)} vs baseline`} tone={sc === "baseline" ? undefined : "loss"} />
@@ -54,9 +54,9 @@ export default function StressPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={byGrade} barGap={1} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
-                        <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted)", fontSize: 11 }} />
-                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "EL rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted)", fontSize: 11 }} />
-                        <Tooltip cursor={{ fill: "var(--sunken)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
+                        <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "EL rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
                         {Object.keys(NAMES).map((k, i) => <Bar key={k} dataKey={k} name={NAMES[k]} fill={C.stress[i]} radius={[2, 2, 0, 0]} />)}
                       </BarChart>
                     </ResponsiveContainer>
@@ -67,25 +67,25 @@ export default function StressPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={hist} margin={{ top: 8, right: 12, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
-                        <XAxis dataKey="x" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => v.toFixed(0)} label={{ value: "Portfolio loss (USD millions)", position: "insideBottom", offset: -10, fill: "var(--muted)", fontSize: 11 }} />
-                        <YAxis {...axisProps} width={44} label={{ value: "Simulations (count per bin)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted)", fontSize: 11 }} />
+                        <XAxis dataKey="x" type="number" domain={["dataMin", "dataMax"]} {...axisProps} tickFormatter={(v: number) => v.toFixed(0)} label={{ value: "Portfolio loss (USD millions)", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} width={44} label={{ value: "Simulations (count per bin)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
                         <Tooltip content={<ChartTooltip format={(v) => v.toLocaleString()} title={(l) => `Loss about $${Number(l).toFixed(1)}M`} />} />
                         <Area type="stepAfter" dataKey="count" name="Simulations" stroke={C.accent} fill={C.accent} fillOpacity={0.18} strokeWidth={1.5} isAnimationActive={false} />
-                        <ReferenceLine x={mc.mean / 1e6} stroke={C.neutral} strokeDasharray="3 3" label={{ value: "Mean", position: "top", fill: "var(--muted)", fontSize: 11 }} />
-                        <ReferenceLine x={mc["var_0.99"] / 1e6} stroke={C.second} strokeDasharray="3 3" label={{ value: "VaR 99%", position: "top", fill: "var(--muted)", fontSize: 11 }} />
-                        <ReferenceLine x={mc["var_0.999"] / 1e6} stroke={C.loss} label={{ value: "VaR 99.9%", position: "insideTopRight", fill: "var(--loss)", fontSize: 11 }} />
+                        <ReferenceLine x={mc.mean / 1e6} stroke={C.neutral} strokeDasharray="3 3" label={{ value: "Mean", position: "top", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <ReferenceLine x={mc["var_0.99"] / 1e6} stroke={C.second} strokeDasharray="3 3" label={{ value: "VaR 99%", position: "top", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <ReferenceLine x={mc["var_0.999"] / 1e6} stroke={C.loss} label={{ value: "VaR 99.9%", position: "insideTopRight", fill: "var(--loss)", fontSize: 12 }} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
                 </ChartCard>
               </div>
               <h2 className="mb-2 mt-8 text-sm font-semibold">Credit VaR against Basel capital</h2>
-              <div className="overflow-x-auto rounded-lg border border-border bg-card">
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead><tr className="border-b border-border text-xs text-muted">{["Scenario", "Mean simulated loss", "99.9% VaR", "VaR minus mean loss", "Basel capital", "Difference"].map((h, i) => <th key={h} scope="col" className={`px-3 py-2 font-medium ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead>
+                  <thead><tr className="border-b border-border text-[13px] text-muted-foreground">{["Scenario", "Mean simulated loss", "99.9% VaR", "VaR minus mean loss", "Basel capital", "Difference"].map((h, i) => <th key={h} scope="col" className={`px-3 py-2 font-medium ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead>
                   <tbody>
                     {(["baseline", "adverse", "severe"] as const).map((k) => (
-                      <tr key={k} className={`border-b border-border last:border-0 ${k === sc ? "bg-accent-soft" : ""}`}>
+                      <tr key={k} className={`border-b border-border last:border-0 ${k === sc ? "bg-muted" : ""}`}>
                         <td className="px-3 py-2 font-medium">{NAMES[k]}</td>
                         <td className="px-3 py-2 text-right tabular-nums">{usd(d.mc[k].mean)}</td>
                         <td className="px-3 py-2 text-right tabular-nums">{usd(d.mc[k]["var_0.999"])}</td>
@@ -97,7 +97,7 @@ export default function StressPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-xs text-faint">Baseline mean simulated loss is {pctSigned(mcb.mean_vs_el_rel, 2)} from the analytic expected loss, so the simulation is unbiased.</p>
+              <p className="mt-2 text-[13px] text-faint">Baseline mean simulated loss is {pctSigned(mcb.mean_vs_el_rel, 2)} from the analytic expected loss, so the simulation is unbiased.</p>
               <Method>
                 <p>A vintage-quarter regression links default rates, net of the model&apos;s own PD, to the change in unemployment over the loan life. The fitted sensitivity is {d.satellite.b_used.toFixed(3)} on the logit scale per percentage point ({d.satellite.method === "satellite" ? `95% interval ${d.satellite.ci[0].toFixed(3)} to ${d.satellite.ci[1].toFixed(3)}, ${d.satellite.n_quarters} quarters` : "fallback elasticity"}).</p>
                 <p>Each loan&apos;s PD moves by that sensitivity times the scenario shock. The Monte Carlo uses a one-factor Vasicek model: a common economic factor shifts every loan&apos;s conditional PD, with the Basel retail asset correlation, and defaults are then drawn loan by loan.</p>

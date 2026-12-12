@@ -5,14 +5,14 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, Responsiv
 import { axisProps, C, ChartTooltip, Legend } from "@/components/charts";
 import { DataTable } from "@/components/data-table";
 import { ChartCard, DataBoundary, Kpi, KpiRow, Method, PageHeader } from "@/components/page";
-import { Badge } from "@/components/ui/badge";
+import { Status } from "@/components/status";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dec, featureLabel, int, pct } from "@/lib/format";
 import type { Models } from "@/lib/schemas";
 import { useData } from "@/lib/use-data";
 
-const lab = (t: string, y?: boolean) => ({ value: t, ...(y ? { angle: -90, position: "insideLeft" as const, offset: 6 } : { position: "insideBottom" as const, offset: -10 }), fill: "var(--muted)", fontSize: 11 });
+const lab = (t: string, y?: boolean) => ({ value: t, ...(y ? { angle: -90, position: "insideLeft" as const, offset: 6 } : { position: "insideBottom" as const, offset: -10 }), fill: "var(--muted-foreground)", fontSize: 12 });
 const cfg = { margin: { top: 8, right: 12, bottom: 16, left: 0 } };
 
 function PdTab({ m }: { m: Models }) {
@@ -61,8 +61,8 @@ function PdTab({ m }: { m: Models }) {
             <ReferenceLine segment={[{ x: cal[0].expected, y: cal[0].expected }, { x: cal[cal.length - 1].expected, y: cal[cal.length - 1].expected }]} stroke={C.neutral} strokeDasharray="4 3" /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title={`${featureLabel(m.pd.shap[0].feature)} is the strongest driver of default risk`} description="Mean absolute SHAP value, top 15 features (log-odds)">
-          <div className="h-64" role="img" aria-label="SHAP feature importance"><ResponsiveContainer width="100%" height="100%"><BarChart data={shap} layout="vertical" margin={{ top: 4, right: 12, bottom: 16, left: 4 }}><CartesianGrid horizontal={false} /><XAxis type="number" {...axisProps} label={lab("Mean |SHAP| (log-odds)")} /><YAxis type="category" dataKey="name" {...axisProps} width={150} interval={0} tick={{ fill: "var(--muted)", fontSize: 11 }} />
-            <Tooltip cursor={{ fill: "var(--sunken)" }} content={<ChartTooltip format={(v) => v.toFixed(3)} />} /><Bar dataKey="v" name="Mean |SHAP|" fill={C.accent} radius={[0, 3, 3, 0]} /></BarChart></ResponsiveContainer></div>
+          <div className="h-64" role="img" aria-label="SHAP feature importance"><ResponsiveContainer width="100%" height="100%"><BarChart data={shap} layout="vertical" margin={{ top: 4, right: 12, bottom: 16, left: 4 }}><CartesianGrid horizontal={false} /><XAxis type="number" {...axisProps} label={lab("Mean |SHAP| (log-odds)")} /><YAxis type="category" dataKey="name" {...axisProps} width={150} interval={0} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
+            <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toFixed(3)} />} /><Bar dataKey="v" name="Mean |SHAP|" fill={C.accent} radius={[0, 3, 3, 0]} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
       </div>
       <DataTable data={rows} columns={cols} caption="Scorecard against LightGBM on the test set" />
@@ -89,7 +89,7 @@ function LgdTab({ m }: { m: Models }) {
       </KpiRow>
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="Most defaults lose nearly the whole balance" description="Observed loss given default, defaulted loans in the development sample">
-          <div className="h-64" role="img" aria-label="LGD distribution"><ResponsiveContainer width="100%" height="100%"><BarChart data={hist} {...cfg}><CartesianGrid vertical={false} /><XAxis dataKey="x" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("Loss given default (% of EAD)")} /><YAxis {...axisProps} width={44} label={lab("Loans (count)", true)} /><Tooltip cursor={{ fill: "var(--sunken)" }} content={<ChartTooltip format={(v) => v.toLocaleString()} title={(x) => `LGD about ${Number(x).toFixed(0)}%`} />} /><Bar dataKey="c" name="Loans" fill={C.accent} /></BarChart></ResponsiveContainer></div>
+          <div className="h-64" role="img" aria-label="LGD distribution"><ResponsiveContainer width="100%" height="100%"><BarChart data={hist} {...cfg}><CartesianGrid vertical={false} /><XAxis dataKey="x" type="number" domain={[0, 100]} {...axisProps} tickFormatter={(v: number) => `${v}%`} label={lab("Loss given default (% of EAD)")} /><YAxis {...axisProps} width={44} label={lab("Loans (count)", true)} /><Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => v.toLocaleString()} title={(x) => `LGD about ${Number(x).toFixed(0)}%`} />} /><Bar dataKey="c" name="Loans" fill={C.accent} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title="Predicted LGD against observed by decile" description="Mean LGD, 10 equal-count bins of predicted LGD, 2015 test defaults">
           <Legend items={[{ label: "Model", color: C.accent }, { label: "Perfect", color: C.neutral, dashed: true }]} />
@@ -145,11 +145,11 @@ function StabilityTab({ m }: { m: Models }) {
             <Tooltip content={<ChartTooltip format={(v) => `${v.toFixed(1)}%`} />} /><Line dataKey="observed" name="Observed" stroke={C.second} strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} /><Line dataKey="predicted" name="Predicted" stroke={C.accent} strokeWidth={2} strokeDasharray="5 3" dot={{ r: 3 }} isAnimationActive={false} /></LineChart></ResponsiveContainer></div>
         </ChartCard>
         <ChartCard title="Population stability, 2007-13 training vs 2015 test" description="PSI below 0.1 is stable, 0.1 to 0.25 needs monitoring, above 0.25 needs action">
-          <DataTable data={s.psi} columns={[{ accessorKey: "feature", header: "Variable", cell: (c) => featureLabel(c.getValue() as string) }, { accessorKey: "psi", header: "PSI", cell: (c) => dec(c.getValue() as number) }, { accessorKey: "status", header: "Status", cell: (c) => <Badge tone={tone(c.getValue() as string)}>{c.getValue() as string}</Badge> }] as ColumnDef<(typeof s.psi)[number], unknown>[]} className="border-0" />
+          <DataTable data={s.psi} columns={[{ accessorKey: "feature", header: "Variable", cell: (c) => featureLabel(c.getValue() as string) }, { accessorKey: "psi", header: "PSI", cell: (c) => dec(c.getValue() as number) }, { accessorKey: "status", header: "Status", cell: (c) => <Status tone={tone(c.getValue() as string)}>{c.getValue() as string}</Status> }] as ColumnDef<(typeof s.psi)[number], unknown>[]} className="border-0" />
         </ChartCard>
       </div>
       <ChartCard title="Calibration by PD decile" description="Observed against expected defaults, with a two-sided binomial test">
-        <DataTable data={s.binomial} columns={[{ accessorKey: "band", header: "Decile" }, { accessorKey: "n", header: "Loans", cell: (c) => int(c.getValue() as number) }, { accessorKey: "expected", header: "Expected", cell: (c) => pct(c.getValue() as number) }, { accessorKey: "observed", header: "Observed", cell: (c) => pct(c.getValue() as number) }, { accessorKey: "p_value", header: "p-value", cell: (c) => ((c.getValue() as number) < 0.001 ? "< 0.001" : dec(c.getValue() as number)) }, { accessorKey: "reject_5pct", header: "Reject at 5%", cell: (c) => <Badge tone={c.getValue() ? "loss" : "gain"}>{c.getValue() ? "yes" : "no"}</Badge> }] as ColumnDef<(typeof s.binomial)[number], unknown>[]} className="border-0" />
+        <DataTable data={s.binomial} columns={[{ accessorKey: "band", header: "Decile" }, { accessorKey: "n", header: "Loans", cell: (c) => int(c.getValue() as number) }, { accessorKey: "expected", header: "Expected", cell: (c) => pct(c.getValue() as number) }, { accessorKey: "observed", header: "Observed", cell: (c) => pct(c.getValue() as number) }, { accessorKey: "p_value", header: "p-value", cell: (c) => ((c.getValue() as number) < 0.001 ? "< 0.001" : dec(c.getValue() as number)) }, { accessorKey: "reject_5pct", header: "Reject at 5%", cell: (c) => <Status tone={c.getValue() ? "loss" : "gain"}>{c.getValue() ? "yes" : "no"}</Status> }] as ColumnDef<(typeof s.binomial)[number], unknown>[]} className="border-0" />
       </ChartCard>
       <ChartCard title="Sensitivity of expected loss and capital to PD" description="Every PD scaled by the factor shown">
         <DataTable data={s.sensitivity} columns={[{ accessorKey: "factor", header: "PD change", cell: (c) => `${(((c.getValue() as number) - 1) * 100).toFixed(0)}%` }, { accessorKey: "el", header: "Expected loss", cell: (c) => `$${((c.getValue() as number) / 1e6).toFixed(1)}M` }, { accessorKey: "capital", header: "Basel capital", cell: (c) => `$${((c.getValue() as number) / 1e6).toFixed(1)}M` }] as ColumnDef<(typeof s.sensitivity)[number], unknown>[]} className="border-0" />

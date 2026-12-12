@@ -18,13 +18,13 @@ export default function MethodologyPage() {
   return (
     <>
       <PageHeader title="Methodology" description="The model validation report, generated from the same metric files as every number in this app." />
-      {err && <div role="alert" className="rounded-lg bg-loss-soft px-4 py-3 text-sm text-loss">The report could not load: {err}</div>}
+      {err && <div role="alert" className="rounded-lg bg-muted px-4 py-3 text-sm text-loss">The report could not load: {err}</div>}
       {!md && !err && <Skeleton className="h-96" />}
       {md && (
         <div className="grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
           <nav aria-label="Contents" className="lg:sticky lg:top-6 lg:self-start">
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Contents</div>
-            <ol className="space-y-1 text-sm">{toc.map((t) => (<li key={t}><a className="text-muted hover:text-fg" href={`#${slug(t)}`}>{t}</a></li>))}</ol>
+            <div className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-faint">Contents</div>
+            <ol className="space-y-1 text-sm">{toc.map((t) => (<li key={t}><a className="text-muted-foreground hover:text-foreground" href={`#${slug(t)}`}>{t}</a></li>))}</ol>
           </nav>
           <article className="prose-doc min-w-0 overflow-x-auto">
             <ReactMarkdown

@@ -56,9 +56,9 @@ export default function PortfolioPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={chart} barGap={2} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
-                        <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted)", fontSize: 11 }} />
-                        <YAxis {...axisProps} tickFormatter={(v: number) => `${v}%`} width={44} label={{ value: "Loss rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted)", fontSize: 11 }} />
-                        <Tooltip cursor={{ fill: "var(--sunken)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
+                        <XAxis dataKey="grade" {...axisProps} label={{ value: "Lending Club grade", position: "insideBottom", offset: -10, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <YAxis {...axisProps} tickFormatter={(v: number) => `${v}%`} width={44} label={{ value: "Loss rate (%)", angle: -90, position: "insideLeft", fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} title={(l) => `Grade ${l}`} />} />
                         <Bar dataKey="predicted" name="Predicted" fill={C.accent} radius={[3, 3, 0, 0]} />
                         <Bar dataKey="realised" name="Realised" fill={C.second} radius={[3, 3, 0, 0]} />
                       </BarChart>
@@ -69,10 +69,10 @@ export default function PortfolioPage() {
                   <ChartCard title="Share of expected loss by grade" description="Where the portfolio's expected loss sits">
                     <ul className="space-y-2">
                       {g.map((r) => (
-                        <li key={r.grade} className="grid grid-cols-[1.5rem_1fr_3.5rem] items-center gap-2 text-xs">
+                        <li key={r.grade} className="grid grid-cols-[1.5rem_1fr_3.5rem] items-center gap-2 text-[13px]">
                           <span className="font-medium">{r.grade}</span>
-                          <span className="h-2 rounded-sm bg-sunken"><span className="block h-2 rounded-sm bg-accent" style={{ width: `${(100 * r.el) / el}%` }} /></span>
-                          <span className="text-right tabular-nums text-muted">{pct(r.el / el, 1)}</span>
+                          <span className="h-2 rounded-sm bg-muted"><span className="block h-2 rounded-sm bg-brand" style={{ width: `${(100 * r.el) / el}%` }} /></span>
+                          <span className="text-right tabular-nums text-muted-foreground">{pct(r.el / el, 1)}</span>
                         </li>
                       ))}
                     </ul>

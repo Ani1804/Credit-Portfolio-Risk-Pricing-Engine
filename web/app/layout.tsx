@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import "@fontsource-variable/jetbrains-mono";
 import { MobileBar, Sidebar } from "@/components/nav";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
@@ -19,14 +18,14 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <TooltipProvider delayDuration={150}>
           <Sidebar />
           <div className="md:pl-60">
             <MobileBar />
-            <main className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-6 sm:px-6 md:pt-8">{children}</main>
+            <main className="mx-auto w-full max-w-[1120px] px-4 pb-24 pt-8 sm:px-8 md:pt-12">{children}</main>
           </div>
         </TooltipProvider>
       </body>

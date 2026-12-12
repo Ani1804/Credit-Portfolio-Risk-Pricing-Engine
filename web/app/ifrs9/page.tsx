@@ -34,10 +34,10 @@ export default function Ifrs9Page() {
                       <BarChart data={chart} margin={{ top: 8, right: 8, bottom: 16, left: 0 }}>
                         <CartesianGrid vertical={false} />
                         <XAxis dataKey="stage" {...axisProps} />
-                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "Coverage (% of exposure)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted)", fontSize: 11 }} />
-                        <Tooltip cursor={{ fill: "var(--sunken)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} />} />
+                        <YAxis {...axisProps} width={44} tickFormatter={(v: number) => `${v}%`} label={{ value: "Coverage (% of exposure)", angle: -90, position: "insideLeft", offset: 6, fill: "var(--muted-foreground)", fontSize: 12 }} />
+                        <Tooltip cursor={{ fill: "var(--muted)" }} content={<ChartTooltip format={(v) => `${v.toFixed(2)}%`} />} />
                         <Bar dataKey="coverage" name="Coverage" radius={[3, 3, 0, 0]}>
-                          {chart.map((_, i) => <Cell key={i} fill={["var(--neutral-series)", "var(--accent)", "var(--loss)"][i] ?? "var(--accent)"} />)}
+                          {chart.map((_, i) => <Cell key={i} fill={["var(--chart-3)", "var(--chart-1)", "var(--loss)"][i] ?? "var(--chart-1)"} />)}
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
@@ -47,7 +47,7 @@ export default function Ifrs9Page() {
                   <ChartCard title="Coverage by stage and grade" description="Darker cells carry more ECL per dollar within a stage. Each cell shows coverage and exposure.">
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[30rem] border-separate border-spacing-1 text-sm">
-                        <thead><tr><th scope="col" className="text-left text-xs font-medium text-muted">Grade</th>{stages.map((st) => <th key={st} scope="col" className="text-right text-xs font-medium text-muted">{STAGE[st]}</th>)}</tr></thead>
+                        <thead><tr><th scope="col" className="text-left text-[13px] font-medium text-muted-foreground">Grade</th>{stages.map((st) => <th key={st} scope="col" className="text-right text-[13px] font-medium text-muted-foreground">{STAGE[st]}</th>)}</tr></thead>
                         <tbody>
                           {grades.map((g) => (
                             <tr key={g}>
@@ -57,8 +57,8 @@ export default function Ifrs9Page() {
                                 const [lo, hi] = range(st);
                                 const t = c && hi > lo ? (c.coverage - lo) / (hi - lo) : 0;
                                 return (
-                                  <td key={st} className="rounded px-2 py-1.5 text-right tabular-nums" style={{ background: c ? `color-mix(in srgb, var(--heat-1) ${Math.round(12 + 70 * t)}%, var(--heat-0))` : "transparent", color: c && t > 0.55 ? "var(--accent-fg)" : "var(--fg)" }}>
-                                    {c ? (<><div className="font-medium">{pct(c.coverage)}</div><div className="text-[11px] opacity-80">{usd(c.exposure * d.scale)} · {int(c.loans)}</div></>) : <span className="text-faint">none</span>}
+                                  <td key={st} className="rounded px-2 py-1.5 text-right tabular-nums" style={{ background: c ? `color-mix(in srgb, var(--heat-1) ${Math.round(12 + 70 * t)}%, var(--heat-0))` : "transparent", color: c && t > 0.55 ? "var(--background)" : "var(--foreground)" }}>
+                                    {c ? (<><div className="font-medium">{pct(c.coverage)}</div><div className="text-[13px] opacity-80">{usd(c.exposure * d.scale)} · {int(c.loans)}</div></>) : <span className="text-faint">none</span>}
                                   </td>
                                 );
                               })}
