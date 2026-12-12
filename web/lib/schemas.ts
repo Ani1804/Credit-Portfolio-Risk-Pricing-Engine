@@ -150,6 +150,7 @@ export const modelsSchema = z.object({
     n_defaulted: z.record(z.string(), num),
     decile: z.array(z.object({ decile: num, pred: num, obs: num })),
     grade_benchmark: z.record(z.string(), num),
+    hist: z.object({ counts: z.array(num), edges: z.array(num) }),
     mean_observed: num, share_with_recovery: num, model_beats_benchmark: z.boolean(),
   }),
   survival: z.object({

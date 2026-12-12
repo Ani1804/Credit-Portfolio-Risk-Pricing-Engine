@@ -313,13 +313,15 @@ def run(cfg: Config) -> None:
     pts["points"] = pts["points"].round(2)
     sample_idx = np.random.default_rng(cfg.random_state).choice(len(pr_t), min(2000, len(pr_t)), replace=False)
     scored = pr_t.iloc[sample_idx][["grade", "pd", "lgd", "el", "loan_amnt", "int_rate", "break_even_apr", "raroc", "default"]]
+    lgd_obs = el.loc[el["default"] == 1, "lgd_observed"].to_numpy()
+    lh, le = np.histogram(lgd_obs, bins=25, range=(0, 1))
     put("models.json", {
         "pd": {"scorecard": {s: sm[s] for s in ("train", "valid", "test")}, "gbm": {s: gm[s] for s in ("train", "valid", "test")},
                "methods": {"scorecard": sm["method"], "gbm": gm["method"]}, "optuna": gbm_m["optuna"], "best_iteration": gbm_m["best_iteration"],
                "monotone": gbm_m["monotone"], "calibration": {"gbm": gm["test_calibration_table"], "scorecard": sm["test_calibration_table"]},
                "roc": curves, "shap": imp, "scorecard_points": jclean(pts.head(120).round(4))},
         "lgd": {"metrics": lgd_m["test"], "n_defaulted": lgd_m["n_defaulted"], "decile": lgd_m["decile_table"], "grade_benchmark": lgd_m["grade_benchmark"],
-                "mean_observed": lgd_m["mean_lgd_observed"], "share_with_recovery": lgd_m["share_with_recovery"], "model_beats_benchmark": lgd_m["model_beats_benchmark"]},
+                "hist": {"counts": lh.tolist(), "edges": [round(float(e), 4) for e in le]}, "mean_observed": lgd_m["mean_lgd_observed"], "share_with_recovery": lgd_m["share_with_recovery"], "model_beats_benchmark": lgd_m["model_beats_benchmark"]},
         "survival": {**km_curves(cfg), "c_index": surv_j["c_index_test"], "ph_violations": surv_j["ph_violations"]},
         "stability": {"psi": val_j["psi"], "backtest": val_j["auc_by_vintage"], "hosmer_lemeshow": val_j["hosmer_lemeshow"], "binomial": val_j["binomial"],
                       "sensitivity": val_j["sensitivity"]},
