@@ -1,0 +1,51 @@
+{
+  "features": [
+    "fico_mid",
+    "annual_inc",
+    "avg_cur_bal",
+    "acc_open_past_24mths",
+    "total_rev_hi_lim",
+    "purpose",
+    "mort_acc",
+    "inq_last_6mths",
+    "installment_to_income",
+    "revol_util",
+    "dti",
+    "mo_sin_rcnt_tl",
+    "bc_util",
+    "mo_sin_old_rev_tl_op",
+    "home_ownership",
+    "percent_bc_gt_75"
+  ],
+  "best_C": 0.3,
+  "train": {
+    "auc": 0.6730581637555847,
+    "gini": 0.3461163275111694,
+    "ks": 0.25616069776589406,
+    "brier": 0.10713306067283865,
+    "logloss": 0.362257383029481,
+    "mean_pred": 0.12815734460368225,
+    "observed": 0.12818270921707153,
+    "n": 26314
+  },
+  "valid": {
+    "auc": 0.6515825973108291,
+    "gini": 0.30316519462165825,
+    "ks": 0.2205971925542315,
+    "brier": 0.11247369409883662,
+    "logloss": 0.37835199482463266,
+    "mean_pred": 0.13540353107449515,
+    "observed": 0.13454441726207733,
+    "n": 24386
+  },
+  "test": {
+    "auc": 0.6629567331924182,
+    "gini": 0.3259134663848364,
+    "ks": 0.23373827292086452,
+    "brier": 0.12104660810572598,
+    "logloss": 0.3986944437892051,
+    "mean_pred": 0.13237450219068833,
+    "observed": 0.14783059060573578,
+    "n": 42454
+  }
+}

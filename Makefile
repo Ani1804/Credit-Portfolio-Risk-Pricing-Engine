@@ -22,6 +22,7 @@ pd:
 	$(RUN).pd_gbm
 	$(RUN).calibration
 	$(RUN).explain
+	$(RUN).pd_report
 survival:
 	$(RUN).survival
 lgd:

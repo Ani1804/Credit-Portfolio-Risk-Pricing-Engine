@@ -183,3 +183,17 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def load_matrices(cfg: Config) -> dict[str, tuple[pd.DataFrame, np.ndarray]]:
+    """Read X_{split}.parquet, restore categorical dtypes from the saved spec, return (X, y) per split."""
+    from credit_risk.io import read_json
+    spec = read_json(cfg.paths.artifacts / "feature_spec_py.json")
+    out = {}
+    for s in ("train", "valid", "test"):
+        d = read_parquet(cfg.paths.processed / f"X_{s}.parquet")
+        y = d.pop("default").to_numpy(dtype="float32")
+        for c in spec["categorical"]:
+            d[c] = pd.Categorical(d[c].astype("object"), categories=spec["categories"][c])
+        out[s] = (d, y)
+    return out

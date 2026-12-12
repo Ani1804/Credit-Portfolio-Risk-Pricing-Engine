@@ -11,7 +11,7 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 - [x] Phase 2 — Cleaning (dev_mode 15%): train 26,314 / valid 24,386 / test 42,454 rows; default rate 12.8% / 13.5% / 14.8%
 - [x] Phase 3 — EDA: 10 figures, 8 numeric findings (vintage default vs unemployment corr -0.77: expect satellite-sign fallback in Phase 12)
 - [x] Phase 4 — Features: 41 features, 19 with IV >= 0.02 (fico_mid IV 0.149); WoE binner + tests
-- [ ] Phase 5 — PD models
+- [x] Phase 5 — PD (dev sample): scorecard test AUC 0.663, LightGBM test AUC 0.673, calibrated mean-PD gap -1.1pp; final full-data rerun pending
 - [ ] Phase 6 — LGD
 - [ ] Phase 7 — EAD & Expected Loss
 - [ ] Phase 8 — Pricing, RAROC, approval policy

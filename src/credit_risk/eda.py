@@ -123,7 +123,8 @@ def main() -> None:
     fig.colorbar(im, ax=ax, label="Pearson correlation")
     P.save(fig, fig_dir / "eda_correlation.png")
     top = cm["default"].drop("default").abs().sort_values(ascending=False).head(3)
-    notes.append("Strongest linear correlates of default: " + ", ".join(f"{k} ({cm.loc[k, 'default']:+.3f})" for k in top.index) + ".")
+    corr_txt = ", ".join(f"{k} ({cm.loc[k, 'default']:+.3f})" for k in top.index)
+    notes.append(f"Strongest linear correlates of default: {corr_txt}.")
 
     lc = d.groupby("grade")["int_rate"].mean()
     notes.append(f"Lending Club charges {lc.iloc[0]:.1%} on grade A and {lc.iloc[-1]:.1%} on grade {lc.index[-1]}.")
