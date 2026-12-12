@@ -5,6 +5,7 @@ const config: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  devIndicators: false, // dev-only badge sits over the sidebar
 };
 
 export default config;

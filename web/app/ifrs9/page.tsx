@@ -43,7 +43,7 @@ export default function Ifrs9Page() {
                     </ResponsiveContainer>
                   </div>
                 </ChartCard>
-                <div className="lg:col-span-3">
+                <div className="min-w-0 lg:col-span-3">
                   <ChartCard title="Coverage by stage and grade" description="Darker cells carry more ECL per dollar within a stage. Each cell shows coverage and exposure.">
                     <div className="overflow-x-auto">
                       <table className="w-full min-w-[30rem] border-separate border-spacing-1 text-sm">

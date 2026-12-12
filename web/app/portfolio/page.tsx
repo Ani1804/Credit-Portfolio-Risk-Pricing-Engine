@@ -65,7 +65,7 @@ export default function PortfolioPage() {
                     </ResponsiveContainer>
                   </div>
                 </ChartCard>
-                <div className="lg:col-span-2">
+                <div className="min-w-0 lg:col-span-2">
                   <ChartCard title="Share of expected loss by grade" description="Where the portfolio's expected loss sits">
                     <ul className="space-y-2">
                       {g.map((r) => (

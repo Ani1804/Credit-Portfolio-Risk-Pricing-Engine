@@ -169,8 +169,8 @@ export default function ModelsPage() {
       <DataBoundary state={s}>
         {(m) => (
           <>
-            <Tabs defaultValue="pd">
-              <TabsList aria-label="Model area"><TabsTrigger value="pd">PD</TabsTrigger><TabsTrigger value="lgd">LGD</TabsTrigger><TabsTrigger value="survival">Survival</TabsTrigger><TabsTrigger value="stability">Stability</TabsTrigger></TabsList>
+            <Tabs defaultValue="pd" className="min-w-0">
+              <TabsList aria-label="Model area" className="max-w-full overflow-x-auto"><TabsTrigger value="pd">PD</TabsTrigger><TabsTrigger value="lgd">LGD</TabsTrigger><TabsTrigger value="survival">Survival</TabsTrigger><TabsTrigger value="stability">Stability</TabsTrigger></TabsList>
               <TabsContent value="pd"><PdTab m={m} /></TabsContent>
               <TabsContent value="lgd"><LgdTab m={m} /></TabsContent>
               <TabsContent value="survival"><SurvivalTab m={m} /></TabsContent>

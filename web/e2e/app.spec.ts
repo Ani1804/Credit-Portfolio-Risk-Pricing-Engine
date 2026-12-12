@@ -60,6 +60,16 @@ test("pricer shows field errors for invalid input", async ({ page }) => {
   await expect(page.locator("[aria-live='polite']")).toContainText("Fix the highlighted fields");
 });
 
+test("no page scrolls sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const r of ROUTES) {
+    await page.goto(r.path);
+    await ready(page);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(over, `${r.path} overflows by ${over}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("mobile navigation opens the menu sheet", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

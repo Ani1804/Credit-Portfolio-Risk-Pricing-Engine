@@ -3,7 +3,7 @@ const nf = (d: number, min = d) => new Intl.NumberFormat("en-US", { minimumFract
 
 export function usd(v: number, digits = 2): string {
   const a = Math.abs(v);
-  const s = a >= 1e9 ? `${nf(digits).format(a / 1e9)}B` : a >= 1e6 ? `${nf(digits).format(a / 1e6)}M` : a >= 1e4 ? `${nf(1).format(a / 1e3)}K` : nf(0).format(a);
+  const s = a >= 1e9 ? `${nf(digits).format(a / 1e9)}B` : a >= 1e6 ? `${nf(digits).format(a / 1e6)}M` : a >= 1e4 ? `${nf(a >= 1e5 ? 0 : 1).format(a / 1e3)}K` : nf(0).format(a);
   return `${v < 0 ? "-" : ""}$${s}`;
 }
 export const usdFull = (v: number): string => `${v < 0 ? "-" : ""}$${nf(0).format(Math.abs(v))}`;

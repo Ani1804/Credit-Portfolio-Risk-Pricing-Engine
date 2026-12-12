@@ -32,8 +32,8 @@ export default function StressPage() {
           return (
             <>
               <div className="mb-4 flex flex-wrap items-center gap-3">
-                <Tabs value={sc} onValueChange={(v) => setSc(v as typeof sc)}>
-                  <TabsList aria-label="Scenario">
+                <Tabs value={sc} onValueChange={(v) => setSc(v as typeof sc)} className="min-w-0 max-w-full">
+                  <TabsList aria-label="Scenario" className="max-w-full overflow-x-auto">
                     {Object.entries(NAMES).map(([k, l]) => (<TabsTrigger key={k} value={k}>{l} (+{d.mc[k as typeof sc].shock_pp}pp)</TabsTrigger>))}
                   </TabsList>
                 </Tabs>
@@ -81,7 +81,7 @@ export default function StressPage() {
               </div>
               <h2 className="mb-2 mt-8 text-sm font-semibold">Credit VaR against Basel capital</h2>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[36rem] text-sm">
                   <thead><tr className="border-b border-border text-[13px] text-muted-foreground">{["Scenario", "Mean simulated loss", "99.9% VaR", "VaR minus mean loss", "Basel capital", "Difference"].map((h, i) => <th key={h} scope="col" className={`px-3 py-2 font-medium ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead>
                   <tbody>
                     {(["baseline", "adverse", "severe"] as const).map((k) => (

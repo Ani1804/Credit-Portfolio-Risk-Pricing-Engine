@@ -171,7 +171,7 @@ export default function PricerPage() {
           </div>
         </section>
 
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <section id="result" className="scroll-mt-4 lg:sticky lg:top-8" aria-live="polite">
             <h2 className="mb-4 text-sm font-semibold">Result</h2>
             <div>

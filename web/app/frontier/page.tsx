@@ -76,7 +76,7 @@ export default function FrontierPage() {
               <p className="mt-2 text-[13px] text-faint">Dashed line: selected approval rate. Red dot: profit-maximising cutoff.</p>
               <h2 className="mb-2 mt-8 text-sm font-semibold">Policies compared on realised outcomes (2015 test book)</h2>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full min-w-[36rem] text-sm">
                   <thead><tr className="border-b border-border text-[13px] text-muted-foreground">{["Policy", "Loans approved", "Realised profit", "Realised RAROC", "Default rate"].map((h, i) => <th key={h} scope="col" className={`px-3 py-2 font-medium ${i ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead>
                   <tbody>
                     {[

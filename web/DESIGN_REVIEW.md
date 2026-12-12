@@ -27,3 +27,8 @@ Fixes: explicit ticks at 10/25/50/75/100, wider y axis and shorter titles; dumbb
 ## Round 3
 Re-shot all pages. Remaining notes, accepted: the TikZ diagram is set in Latin Modern so its equations read as mathematics, and it scrolls sideways inside its container on a 390px phone.
 Owner follow-ups applied: theme switch moved above the footer (the framework dev badge no longer covers it), new favicon, "built by" line with a source link, Vercel config.
+
+## Round 4 (owner follow-ups)
+- Credit link and theme switch moved to the top block of the sidebar and the framework dev badge turned off, so nothing sits over them.
+- Readable project title in the sidebar, mobile bar and browser tab; each page has its own tab title.
+- Phone check: Stress scenario tabs, the IFRS 9 heat table and the policy tables were pushing the page sideways; grid children now shrink and tables scroll inside their own container. An e2e test now fails if any page scrolls sideways at 390px.

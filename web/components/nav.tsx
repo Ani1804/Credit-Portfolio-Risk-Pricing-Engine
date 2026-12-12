@@ -32,7 +32,7 @@ function ThemeToggle() {
     window.dispatchEvent(new Event("themechange"));
   };
   return (
-    <button type="button" onClick={() => apply(NEXT[theme])} className="link text-[13px] text-muted-foreground hover:text-foreground" aria-label={`Theme: ${theme}. Switch theme`}>
+    <button type="button" onClick={() => apply(NEXT[theme])} className="link self-start text-[13px] text-muted-foreground hover:text-foreground" aria-label={`Theme: ${theme}. Switch theme`}>
       theme: {theme === "system" ? "auto" : theme}
     </button>
   );
@@ -74,8 +74,8 @@ function Credit() {
 function Brand() {
   return (
     <div className="pb-8">
-      <div className="text-sm font-semibold tracking-[-0.02em]">credit-risk-engine</div>
-      <div className="mt-1 text-[13px] leading-snug text-muted-foreground">Lending Club 36-month loans, 2007 to 2015</div>
+      <div className="text-[0.9375rem] font-semibold leading-snug tracking-[-0.02em]">Credit Portfolio Risk &amp; Pricing Engine</div>
+      <div className="mt-1.5 text-[13px] leading-snug text-muted-foreground">PD, LGD and EAD models on Lending Club loans</div>
     </div>
   );
 }
@@ -85,8 +85,7 @@ export function Sidebar() {
     <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-border px-6 py-8 md:flex">
       <Brand />
       <NavList />
-      <div className="mt-6"><ThemeToggle /></div>
-      <div className="mt-auto"><Credit /></div>
+      <div className="mt-6 flex flex-col gap-4"><ThemeToggle /><Credit /></div>
     </aside>
   );
 }
@@ -95,7 +94,7 @@ export function MobileBar() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-border bg-background px-4 md:hidden">
-      <span className="text-sm font-semibold">credit-risk-engine</span>
+      <span className="text-sm font-semibold tracking-[-0.02em]">Credit Risk &amp; Pricing Engine</span>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild><Button variant="outline" size="sm" aria-label="Open navigation">Menu</Button></SheetTrigger>
         <SheetContent side="left" className="w-72 max-w-[85vw] p-6">
@@ -104,8 +103,7 @@ export function MobileBar() {
           <div className="flex h-full flex-col">
             <Brand />
             <NavList onNavigate={() => setOpen(false)} />
-            <div className="mt-6"><ThemeToggle /></div>
-            <div className="mt-auto"><Credit /></div>
+            <div className="mt-6 flex flex-col gap-4"><ThemeToggle /><Credit /></div>
           </div>
         </SheetContent>
       </Sheet>
