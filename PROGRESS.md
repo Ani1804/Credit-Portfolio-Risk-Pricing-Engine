@@ -1,14 +1,13 @@
 # PROGRESS
 
-Data pending: the Lending Club file is still downloading. Before each data-dependent task, check
-`data/raw/**/accepted_2007_to_2018*.csv*`. Until it exists, code is built and tested on a synthetic
-dataset (`CREDIT_RISK_SYNTHETIC=1`, written under `synthetic/`); web data files carry `"_mock": true`.
+Data: real file at `data/raw/accepted_2007_to_2018q4.csv/accepted_2007_to_2018Q4.csv` (arrived 2026-12-12).
+The synthetic dataset (`CREDIT_RISK_SYNTHETIC=1`, under `synthetic/`) is still used for fast tests.
 
 Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` set, remote was empty.
 
 ## Phases
-- [ ] Phase 0 — Environment & scaffold (data check pending)
-- [ ] Phase 1 — Ingest
+- [x] Phase 0 — Environment & scaffold (raw file located; FRED macro downloaded)
+- [x] Phase 1 — Ingest: 2,260,668 rows, 2007-06..2018-12, peak RSS 2.3 GB, macro 2006-01..2018-12 (real FRED)
 - [ ] Phase 2 — Cleaning, target, sample, splits
 - [ ] Phase 3 — EDA
 - [ ] Phase 4 — Feature engineering
