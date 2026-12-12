@@ -134,6 +134,13 @@ def _fallback(table: dict[int, float], name: str) -> pd.DataFrame:
     return pd.DataFrame({"date": idx, name: s.values})
 
 
+def build_macro_fallback() -> pd.DataFrame:
+    """Offline macro table from the hard-coded annual averages (used in tests)."""
+    m = _fallback(FALLBACK_UNRATE, "unrate").merge(_fallback(FALLBACK_FFR, "fedfunds"), on="date")
+    m["is_fallback"] = True
+    return m
+
+
 def build_macro(cfg: Config) -> pd.DataFrame:
     """Monthly UNRATE and FEDFUNDS, 2006-01..2018-12 (fallback = annual averages, flagged)."""
     cfg.paths.raw.mkdir(parents=True, exist_ok=True)

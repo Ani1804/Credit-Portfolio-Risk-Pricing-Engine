@@ -8,9 +8,9 @@ Pre-flight: Node v26, Python 3.11.18 (.venv), libomp installed, remote `origin` 
 ## Phases
 - [x] Phase 0 — Environment & scaffold (raw file located; FRED macro downloaded)
 - [x] Phase 1 — Ingest: 2,260,668 rows, 2007-06..2018-12, peak RSS 2.3 GB, macro 2006-01..2018-12 (real FRED)
-- [ ] Phase 2 — Cleaning, target, sample, splits
+- [x] Phase 2 — Cleaning (dev_mode 15%): train 26,314 / valid 24,386 / test 42,454 rows; default rate 12.8% / 13.5% / 14.8%
 - [ ] Phase 3 — EDA
-- [ ] Phase 4 — Feature engineering
+- [x] Phase 4 — Features: 41 features, 19 with IV >= 0.02 (fico_mid IV 0.149); WoE binner + tests
 - [ ] Phase 5 — PD models
 - [ ] Phase 6 — LGD
 - [ ] Phase 7 — EAD & Expected Loss
